@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "ma.syndicup.app"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -27,7 +27,7 @@ android {
         applicationId = "ma.syndicup.app"
         // Android 6.0+ : couvre le parc marocain, requis par mobile_scanner / firebase_messaging.
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
