@@ -11,17 +11,22 @@ Tenir la section « État » à jour à chaque étape franchie.
   Flutter 3.29.2 (workflow `ios-build`) : `ma.syndicup.app` 1.0.0 (1), SDK `iphoneos26.5`, 67 Mo.
   Lancée sur un iPhone 17 Pro Max simulé : écran d'accueil affiché, toujours en cours d'exécution
   après 60 s, aucune erreur au journal.
-- **Rien n'est signé ni envoyé.** `DEVELOPMENT_TEAM` absent du projet. Aucun App ID ni fiche App Store
-  Connect créés. Aucun test sur iPhone réel.
+- **Rien n'est signé ni envoyé.** Aucun test sur iPhone réel.
 - **Mac de l'opérateur vérifié (8 déc. 2026)** : MacBook Pro Intel, macOS 26.6.2, Xcode 26.5 (SDK
   `iphoneos26.5`), Flutter 3.29.2, CocoaPods 1.16.2. `check` OK ; `sim` OK sur iPhone 17 Pro Max
   (iOS 26.5), écran d'accueil affiché ; `flutter analyze` : 31 remarques de niveau info, aucune erreur ;
   `flutter test` : 198 tests réussis.
-- **Bloquant pour la signature** : Xcode sur ce Mac ne connaît qu'une équipe gratuite « Personal Team »
-  (aucune identité de signature au trousseau). Une équipe gratuite ne peut ni créer l'App ID avec ses
-  capacités ni envoyer vers App Store Connect : il faut l'adhésion payante à l'Apple Developer Program
-  (compte ajouté dans Xcode > Settings > Accounts, ou clé API App Store Connect). `DEVELOPMENT_TEAM`
-  n'est donc pas encore inscrit.
+- **Compte Apple (8 déc. 2026)** : Apple Developer Program, inscription individuelle, équipe
+  `7WMQ2ZFT77`. App Group `group.ma.syndicup.app` et App ID `ma.syndicup.app` (explicite) enregistrés
+  avec Push Notifications, Time Sensitive Notifications et App Groups. `DEVELOPMENT_TEAM` inscrit dans
+  les trois configurations de Runner. Conditions d'App Store Connect acceptées ; fiche « SyndicUp »
+  créée (iOS, français, UGS `syndicup-ios`), version 1.0 « À finaliser avant soumission ».
+- **Bloquant pour l'envoi** : Xcode sur ce Mac ne connaît encore qu'une équipe gratuite « Personal
+  Team » d'un autre compte Apple (aucune identité de signature au trousseau). Il faut y ajouter le
+  compte de l'équipe `7WMQ2ZFT77` (Xcode > Settings > Accounts) ou passer par une clé API App Store
+  Connect. Rien n'est signé ni envoyé.
+- À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
+  Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
 
 ## Décisions prises pour la 1.0 (réversibles)
