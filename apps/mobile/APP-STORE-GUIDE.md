@@ -33,6 +33,12 @@ Tenir la section « État » à jour à chaque étape franchie.
   `~/.appstoreconnect/signing/syndicup-signing.keychain-db`, à déverrouiller avant un build) et le
   profil « SyndicUp App Store », tous deux créés par l'API le 8 déc. 2026, valables jusqu'au
   8 déc. 2027. L'App Group est rattaché à l'App ID.
+- **Fiche renseignée dans App Store Connect (8 déc. 2026)**, depuis le brouillon ci-dessous : version
+  1.0.0, build 1 rattaché, publication manuelle, © 2026 SyndicUp, prix gratuit (territoire de base
+  France), catégories Business / Productivité, français et anglais (sous-titre, texte promotionnel,
+  mots-clés, description, URL d'assistance, marketing et confidentialité). Non renseignés : arabe
+  (description à traduire), captures, App Privacy, classification d'âge, pays, compte de démo et notes
+  de revue (elles citent la suppression de compte, pas encore livrée).
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
