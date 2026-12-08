@@ -2801,5 +2801,11 @@
 "à": "于",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— 忽略 —"
+"— ignorer —": "— 忽略 —",
+"Supprimer mon compte": "删除我的账户",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "您的账户将立即停用,您将无法再访问您的住宅小区。之后,您的个人数据将在法律规定的期限内删除;付款、收据和业主大会投票记录将在法定期限内保留。",
+"Supprimer votre compte ?": "删除您的账户?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "您将无法再用此账户访问您的住宅小区。如需回来,需要物业管理人重新邀请。",
+"Votre demande est enregistrée : votre compte est désactivé.": "您的请求已记录:您的账户已停用。",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "您是某住宅小区的物业管理人。请先移交您的任期,再删除账户。"
 }

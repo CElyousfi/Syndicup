@@ -2801,5 +2801,11 @@
 "à": "at",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— ignore —"
+"— ignorer —": "— ignore —",
+"Supprimer mon compte": "Delete my account",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Your account is deactivated right away and you lose access to your residences. Your personal data is then erased within the time limits set by law; payments, receipts and assembly votes are kept for the legal retention period.",
+"Supprimer votre compte ?": "Delete your account?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "You will no longer be able to access your residences with this account. To come back, you will need a new invitation from your property manager.",
+"Votre demande est enregistrée : votre compte est désactivé.": "Your request has been recorded: your account is deactivated.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "You are the property manager of a residence. Hand over your mandate first, then delete your account."
 }

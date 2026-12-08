@@ -2801,5 +2801,11 @@
 "à": "um",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— ignorieren —"
+"— ignorer —": "— ignorieren —",
+"Supprimer mon compte": "Mein Konto löschen",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Ihr Konto wird sofort deaktiviert und Sie verlieren den Zugang zu Ihren Wohnanlagen. Ihre personenbezogenen Daten werden anschließend innerhalb der gesetzlichen Fristen gelöscht; Zahlungen, Quittungen und Versammlungsabstimmungen bleiben für die gesetzliche Aufbewahrungsdauer erhalten.",
+"Supprimer votre compte ?": "Ihr Konto löschen?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "Sie können mit diesem Konto nicht mehr auf Ihre Wohnanlagen zugreifen. Für eine Rückkehr benötigen Sie eine neue Einladung Ihres Verwalters.",
+"Votre demande est enregistrée : votre compte est désactivé.": "Ihre Anfrage wurde registriert: Ihr Konto ist deaktiviert.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "Sie sind der Verwalter einer Wohnanlage. Übergeben Sie zuerst Ihr Mandat und löschen Sie dann Ihr Konto."
 }

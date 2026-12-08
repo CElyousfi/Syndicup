@@ -91,7 +91,9 @@ export type ErrorCode =
   | "CABINET_STATUT_INVALIDE"
   | "MANDAT_EXISTANT"
   | "MANDAT_STATUT_INVALIDE"
-  | "CONFLIT_SYNDIC";
+  | "CONFLIT_SYNDIC"
+  // Suppression de son propre compte (App Store 5.1.1(v)) : refusée au syndic en place.
+  | "SUPPRESSION_SYNDIC_EN_PLACE";
 
 const STATUS: Record<ErrorCode, number> = {
   VALIDATION_ERROR: 400,
@@ -158,6 +160,7 @@ const STATUS: Record<ErrorCode, number> = {
   MANDAT_EXISTANT: 409,
   MANDAT_STATUT_INVALIDE: 422,
   CONFLIT_SYNDIC: 409,
+  SUPPRESSION_SYNDIC_EN_PLACE: 422,
 };
 
 export function ok(data: unknown, init?: { status?: number; meta?: Record<string, unknown> }) {

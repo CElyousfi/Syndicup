@@ -2801,5 +2801,11 @@
 "à": "saat",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— yok say —"
+"— ignorer —": "— yok say —",
+"Supprimer mon compte": "Hesabımı sil",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Hesabınız hemen devre dışı bırakılır ve sitelerinize erişiminiz sona erer. Kişisel verileriniz daha sonra yasada öngörülen süreler içinde silinir; ödemeler, makbuzlar ve genel kurul oyları yasal süre boyunca saklanır.",
+"Supprimer votre compte ?": "Hesabınız silinsin mi?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "Bu hesapla sitelerinize artık erişemeyeceksiniz. Geri dönmek için yöneticinizden yeni bir davet almanız gerekir.",
+"Votre demande est enregistrée : votre compte est désactivé.": "Talebiniz kaydedildi: hesabınız devre dışı bırakıldı.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "Bir sitenin yöneticisisiniz. Önce görevinizi devredin, sonra hesabınızı silin."
 }
