@@ -3912,6 +3912,63 @@ paths:
                 properties:
                   data: { $ref: "#/components/schemas/UtilisateurExport" }
 
+  /users/me/suppression:
+    post:
+      tags: [Utilisateurs]
+      summary: >
+        Suppression de son propre compte, demandée depuis l'application (App Store 5.1.1(v),
+        Loi 09-08). Effet immédiat : statut_compte → DESACTIVE (desactive_le posé), tous les
+        rôles de l'appelant passent à actif = false (plus aucun accès aux résidences), ses
+        appareils push sont retirés. Audit DEMANDE_SUPPRESSION_COMPTE écrit dans chaque
+        copropriété concernée. L'effacement des données personnelles suit le circuit CNDP
+        existant (POST /users/{id}/anonymize par le syndic, ou job mensuel selon
+        retention_desactivation_mois) — AUCUN délai n'est fixé ici (valeur légalement gatée,
+        docs/LEGAL_QUESTIONS_BRIEF.md §5). Les lignes financières, votes et PV sont conservés.
+        Refusé (422 SUPPRESSION_SYNDIC_EN_PLACE) tant que l'appelant est le syndic en place
+        d'une copropriété : le mandat doit d'abord être transmis. Rejouable sans effet (compte
+        déjà DESACTIVE → même réponse).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirmation]
+              additionalProperties: false
+              properties:
+                confirmation:
+                  type: boolean
+                  enum: [true]
+                  description: Confirmation explicite — toute autre valeur est rejetée (400).
+      responses:
+        "200":
+          description: Compte désactivé, demande de suppression journalisée.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      utilisateur_id: { type: string, format: uuid }
+                      statut_compte: { type: string, enum: [DESACTIVE] }
+                      desactive_le: { type: string, format: date-time }
+        "400":
+          description: Confirmation absente ou Idempotency-Key manquante.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: >
+            SUPPRESSION_SYNDIC_EN_PLACE (l'appelant est syndic en place d'une copropriété) ou
+            UNPROCESSABLE_ENTITY (compte dans un état qui n'autorise pas la désactivation).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
   /users/me/appareils:
     post:
       tags: [Utilisateurs]

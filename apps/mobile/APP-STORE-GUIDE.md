@@ -38,7 +38,23 @@ Tenir la section « État » à jour à chaque étape franchie.
   France), catégories Business / Productivité, français et anglais (sous-titre, texte promotionnel,
   mots-clés, description, URL d'assistance, marketing et confidentialité). Non renseignés : arabe
   (description à traduire), captures, App Privacy, classification d'âge, pays, compte de démo et notes
-  de revue (elles citent la suppression de compte, pas encore livrée).
+  de revue (elles citent la suppression de compte, livrée dans le code mais pas encore dans un build
+  envoyé à Apple — voir ci-dessous).
+- **Suppression de compte depuis l'app : codée et testée (8 déc. 2026), pas encore déployée.**
+  `POST /users/me/suppression` (contrat OpenAPI, Zod, `Idempotency-Key`) + section « Supprimer mon
+  compte » en bas de Profil > Mes données (FR/AR et les autres langues, RTL). Effet immédiat : compte
+  `DESACTIVE`, tous les rôles `actif = false`, appareils push retirés, `audit_log`
+  `DEMANDE_SUPPRESSION_COMPTE` dans chaque résidence ; refus `SUPPRESSION_SYNDIC_EN_PLACE` (422)
+  pour le syndic en place. **Écart avec la proposition d'origine, à trancher :** aucune
+  « anonymisation sous 30 jours » n'est codée — l'effacement reste sur le circuit CNDP existant
+  (syndic via `POST /users/{id}/anonymize`, ou job mensuel selon `retention_desactivation_mois`),
+  parce qu'un délai fixe est une valeur légale à confirmer (`docs/LEGAL_QUESTIONS_BRIEF.md` §5.1).
+  Vérifié : `tsc`, `eslint`, 488 tests API (Supabase local), `flutter analyze`, 201 tests Flutter.
+  Reste : déployer l'API (l'endpoint doit exister en production avant la revue), envoyer un build
+  1.0.0 (2) qui contient l'écran, puis le rattacher à la version dans App Store Connect. Limites
+  connues : la session Supabase n'est pas révoquée côté serveur (l'app se déconnecte elle-même ; un
+  jeton encore valide ne donne plus accès à aucune résidence), le syndic n'est pas notifié de la
+  demande, et aucun écran ne permet encore de réactiver un compte.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
@@ -87,15 +103,10 @@ TEAM_ID=XXXXXXXXXX bash apps/mobile/tool/ios_release.sh upload 1   # archive + e
 3. Fiche App Store Connect : nom SyndicUp, langue principale français, bundle `ma.syndicup.app`.
 4. `upload`, traitement par Apple, conformité export (`ITSAppUsesNonExemptEncryption = false` déjà
    déclaré), test interne TestFlight sur iPhone réel.
-5. **Suppression de compte depuis l'app — bloquant pour la revue (règle 5.1.1(v)).** Absente.
-   Aujourd'hui seul le syndic peut anonymiser un compte déjà désactivé (`POST /users/{id}/anonymize`),
-   et aucun code ne fait passer un compte à `DESACTIVE`. La page `/fr/suppression-compte` du site ne
-   propose qu'un e-mail, ce qu'Apple n'accepte pas hors secteurs très réglementés.
-   Proposition à faire valider : `POST /users/me/suppression` + écran « Supprimer mon compte » dans
-   Profil > Mes données ; désactivation immédiate, anonymisation sous 30 jours, refus si l'appelant est
-   le seul syndic de sa résidence. Suivre `CLAUDE.md` (contrat OpenAPI d'abord, Zod, tests,
-   `audit_log`, FR/AR) ; toute valeur d'enum ajoutée est signalée dans la PR ; aucun délai légal de
-   rétention n'est modifié.
+5. **Suppression de compte depuis l'app (règle 5.1.1(v)).** Codée et testée, voir « État ». Reste à
+   déployer l'API, à envoyer un build qui contient l'écran, et à faire confirmer le délai
+   d'effacement après une demande (`docs/LEGAL_QUESTIONS_BRIEF.md` §5.1). La page
+   `/fr/suppression-compte` du site ne propose encore qu'un e-mail : y renvoyer vers l'app.
 6. Compte de démo pour la revue : aucun en production. Connexion SUPER_ADMIN sur `app.syndicup.ma`,
    page `/import` → résidence « Démo — Résidence Al Amal » (90 jours au plus, à recréer avant
    expiration) + code d'invitation SYNDIC ; créer aussi un compte résident. Jamais un compte client réel.

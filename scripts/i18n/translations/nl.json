@@ -2801,5 +2801,11 @@
 "à": "om",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— negeren —"
+"— ignorer —": "— negeren —",
+"Supprimer mon compte": "Mijn account verwijderen",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Uw account wordt meteen gedeactiveerd en u verliest de toegang tot uw residenties. Uw persoonsgegevens worden daarna gewist binnen de wettelijke termijnen; betalingen, kwitanties en stemmen van de vergadering blijven bewaard gedurende de wettelijke termijn.",
+"Supprimer votre compte ?": "Uw account verwijderen?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "U heeft met dit account geen toegang meer tot uw residenties. Om terug te keren heeft u een nieuwe uitnodiging van uw syndicus nodig.",
+"Votre demande est enregistrée : votre compte est désactivé.": "Uw verzoek is geregistreerd: uw account is gedeactiveerd.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "U bent de syndicus van een residentie. Draag eerst uw mandaat over en verwijder daarna uw account."
 }

@@ -1021,12 +1021,20 @@ class MobileUp {
     required this.staleOn,
     required this.logoutTitle,
     required this.logoutBody,
+    required this.deleteAccount,
+    required this.deleteAccountAide,
+    required this.deleteAccountTitle,
+    required this.deleteAccountBody,
+    required this.deleteAccountDone,
+    required this.deleteAccountSyndic,
   });
 
   final String tooLargeTitle, tooLarge, badTypeTitle, badTypeImages, badTypeImagesPdf, badTypeDocuments, storageTitle, storage, networkTitle, network, cancelledTitle, cancelled;
   final String waiting, uploading, done, failed, retryOne, cancel, remove, sizeMo, sizeKo, photoVideo, fichier;
   final String fieldRequired, amountInvalid, amountPositive, phoneInvalid, integerInvalid, periodInvalid, numberInvalid, valuePositive, endAfterStart, amountAmbiguous, or, missing, missingSep, missingProof, missingFile, missingCategory;
   final String staleAt, staleOn, logoutTitle, logoutBody;
+  /// Suppression de son compte depuis l'application (App Store 5.1.1(v)) — écran « Mes données ».
+  final String deleteAccount, deleteAccountAide, deleteAccountTitle, deleteAccountBody, deleteAccountDone, deleteAccountSyndic;
 
   /// « À compléter : lot, montant » — texte d'aide sous un bouton d'envoi désactivé.
   String missingList(List<String> champs) => fill(missing, {'champs': champs.join(missingSep)});
@@ -1086,6 +1094,12 @@ class MobileUp {
     staleOn: 'Données du {date} à {heure} — serveur injoignable',
     logoutTitle: 'Se déconnecter ?',
     logoutBody: 'Vous devrez vous reconnecter pour accéder à votre résidence. Les pages gardées sur ce téléphone seront effacées.',
+    deleteAccount: 'Supprimer mon compte',
+    deleteAccountAide: 'Votre compte est désactivé tout de suite et vous perdez l\'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d\'assemblée restent conservés pendant la durée légale.',
+    deleteAccountTitle: 'Supprimer votre compte ?',
+    deleteAccountBody: 'Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.',
+    deleteAccountDone: 'Votre demande est enregistrée : votre compte est désactivé.',
+    deleteAccountSyndic: 'Vous êtes le syndic d\'une résidence. Transmettez d\'abord votre mandat, puis supprimez votre compte.',
   );
 
   static const ar = MobileUp(
@@ -1132,6 +1146,12 @@ class MobileUp {
     staleOn: 'معطيات {date} على الساعة {heure} — تعذّر الوصول إلى الخادم',
     logoutTitle: 'تسجيل الخروج؟',
     logoutBody: 'سيتعيّن عليكم تسجيل الدخول من جديد للوصول إلى إقامتكم. ستُمحى الصفحات المحفوظة على هذا الهاتف.',
+    deleteAccount: 'حذف حسابي',
+    deleteAccountAide: 'يُعطَّل حسابكم فورًا وتفقدون الولوج إلى إقاماتكم. تُمحى بعد ذلك معطياتكم الشخصية داخل الآجال التي يحددها القانون؛ أما الأداءات والوصولات وتصويتات الجمع العام فتبقى محفوظة طيلة المدة القانونية.',
+    deleteAccountTitle: 'حذف حسابكم؟',
+    deleteAccountBody: 'لن تتمكنوا بعد الآن من الولوج إلى إقاماتكم بهذا الحساب. للعودة، ستحتاجون إلى دعوة جديدة من السنديك.',
+    deleteAccountDone: 'سُجِّل طلبكم: تم تعطيل حسابكم.',
+    deleteAccountSyndic: 'أنتم سنديك إحدى الإقامات. سلِّموا مهامكم أولًا، ثم احذفوا حسابكم.',
   );
 
   static MobileUp of(Locale l) => switch (l.languageCode) {'fr' => fr, 'ar' => ar, final c => _mobileUpL10n[c] ?? fr};

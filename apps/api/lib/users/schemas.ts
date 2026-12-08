@@ -13,6 +13,13 @@ export const profilUpdateSchema = z
   .refine((v) => Object.keys(v).length > 0, "Aucun champ à modifier.");
 export type ProfilUpdateInput = z.infer<typeof profilUpdateSchema>;
 
+/**
+ * POST /users/me/suppression — confirmation explicite obligatoire (jamais de défaut silencieux
+ * sur une action qui retire l'accès au compte).
+ */
+export const suppressionCompteSchema = z.object({ confirmation: z.literal(true) }).strict();
+export type SuppressionCompteInput = z.infer<typeof suppressionCompteSchema>;
+
 // M19 — appareils push (Master Spec Partie 13.4) : jeton FCM opaque, plateforme fermée.
 export const appareilPushCreateSchema = z.object({
   token: z.string().min(20).max(4096),

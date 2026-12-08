@@ -2801,5 +2801,11 @@
 "à": "в",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— пропустить —"
+"— ignorer —": "— пропустить —",
+"Supprimer mon compte": "Удалить мой аккаунт",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Ваш аккаунт отключается сразу, и вы теряете доступ к своим резиденциям. Затем ваши персональные данные удаляются в сроки, установленные законом; платежи, квитанции и голоса на собраниях хранятся в течение установленного законом срока.",
+"Supprimer votre compte ?": "Удалить ваш аккаунт?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "Вы больше не сможете входить в свои резиденции с этим аккаунтом. Чтобы вернуться, потребуется новое приглашение от управляющего.",
+"Votre demande est enregistrée : votre compte est désactivé.": "Ваш запрос зарегистрирован: аккаунт отключён.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "Вы являетесь управляющим резиденции. Сначала передайте мандат, затем удалите аккаунт."
 }

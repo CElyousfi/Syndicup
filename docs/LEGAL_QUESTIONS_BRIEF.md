@@ -134,6 +134,26 @@ de base n'est pas chiffrée dans le document.
 10 ans déjà retenu pour les quittances par obligation fiscale, historique de vote/PV) avant
 d'appliquer le « + 2 ans ».
 
+### 5.1 — Suppression de compte demandée par la personne depuis l'application (8 déc. 2026)
+
+L'app permet désormais à chacun de demander la suppression de son compte
+(`POST /users/me/suppression`, exigence App Store 5.1.1(v)). Le code **désactive** le compte
+immédiatement et retire tous ses accès, mais **n'efface rien de lui-même** : l'anonymisation reste
+déclenchée par le syndic (`POST /users/{id}/anonymize`) ou par le job mensuel selon
+`retention_desactivation_mois`. Aucun délai n'est codé en dur.
+
+**À confirmer :**
+- sous quel délai maximal les données d'identité doivent être effacées après une demande
+  explicite de la personne (droit d'opposition / de suppression, Loi 09-08) — la proposition
+  d'origine parlait de 30 jours, non confirmée ;
+- si ce délai peut être plus court que la rétention générale ci-dessus quand la personne reste
+  débitrice de charges ou partie à un litige (le syndic a alors besoin de son identité) ;
+- si l'effacement peut être automatique, ou s'il doit rester une décision du syndic.
+
+Une fois la réponse tracée ici, le délai devient un paramètre (jamais une constante dans le code)
+et le texte de l'écran « Supprimer mon compte », qui dit aujourd'hui « dans les délais prévus par
+la loi », peut annoncer une durée précise.
+
 ## 6. Déclaration préalable du traitement auprès de la CNDP — action manquante des deux documents
 
 Distinct du job d'anonymisation déjà prévu (Partie 5.6) : la loi 09-08 impose une **déclaration

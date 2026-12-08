@@ -2801,5 +2801,11 @@
 "à": "alle",
 "العربية": "العربية",
 "—": "—",
-"— ignorer —": "— ignora —"
+"— ignorer —": "— ignora —",
+"Supprimer mon compte": "Elimina il mio account",
+"Votre compte est désactivé tout de suite et vous perdez l'accès à vos résidences. Vos données personnelles sont ensuite effacées dans les délais prévus par la loi ; les paiements, quittances et votes d'assemblée restent conservés pendant la durée légale.": "Il suo account viene disattivato subito e perde l'accesso alle sue residenze. I suoi dati personali vengono poi cancellati entro i termini previsti dalla legge; pagamenti, ricevute e voti d'assemblea restano conservati per la durata legale.",
+"Supprimer votre compte ?": "Eliminare il suo account?",
+"Vous ne pourrez plus accéder à vos résidences depuis ce compte. Pour revenir, il faudra une nouvelle invitation de votre syndic.": "Non potrà più accedere alle sue residenze con questo account. Per tornare servirà un nuovo invito del suo amministratore.",
+"Votre demande est enregistrée : votre compte est désactivé.": "La sua richiesta è stata registrata: il suo account è disattivato.",
+"Vous êtes le syndic d'une résidence. Transmettez d'abord votre mandat, puis supprimez votre compte.": "Lei è l'amministratore di una residenza. Trasferisca prima il suo mandato, poi elimini il suo account."
 }

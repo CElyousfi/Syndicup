@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/api/api_result.dart';
+import '../../core/api/idempotency.dart';
 import '../../core/auth/app_state.dart';
 import '../../core/auth/logout.dart';
 import '../../core/auth/session.dart';
@@ -197,6 +198,38 @@ class DonneesScreen extends ConsumerStatefulWidget {
 class _DonneesScreenState extends ConsumerState<DonneesScreen> {
   bool _loading = false;
   ApiFail? _fail;
+  bool _suppression = false;
+  ApiFail? _suppressionFail;
+  // Même clé d'un essai à l'autre : « Réessayer » après une coupure rejoue la même demande.
+  final _cleSuppression = IdemKey();
+
+  /// Suppression de son compte (App Store 5.1.1(v)) : confirmation, demande au serveur, puis
+  /// déconnexion. Le conteneur Riverpod est lu AVANT le dialogue (l'écran peut être démonté).
+  Future<void> _supprimerCompte() async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final up = context.mup;
+    final ok = await confirmDialog(context, title: up.deleteAccountTitle, body: up.deleteAccountBody, confirmLabel: up.deleteAccount, danger: true);
+    if (!ok || !mounted) return;
+    setState(() {
+      _suppression = true;
+      _suppressionFail = null;
+    });
+    const body = {'confirmation': true};
+    final r = await container.read(apiClientProvider).post<Map<String, dynamic>>('/users/me/suppression', body: body, idempotencyKey: _cleSuppression.forPayload(body), parse: asMap);
+    _cleSuppression.settle(r);
+    switch (r) {
+      case ApiOk<Map<String, dynamic>>():
+        if (mounted) showToast(context, up.deleteAccountDone);
+        await deconnecter(container);
+      case ApiFail<Map<String, dynamic>>():
+        if (mounted) {
+          setState(() {
+            _suppression = false;
+            _suppressionFail = r;
+          });
+        }
+    }
+  }
 
   Future<void> _exporter() async {
     setState(() {
@@ -248,6 +281,15 @@ class _DonneesScreenState extends ConsumerState<DonneesScreen> {
             if (context.mounted) showToast(context, context.mdict.copied);
           }
         }, icon: Icons.copy_rounded, label: d.common.copy),
+        // Suppression du compte : toujours atteignable depuis l'application, quel que soit le rôle.
+        SectionHeader(context.mup.deleteAccount, subtitle: context.mup.deleteAccountAide),
+        if (_suppressionFail?.error.code == 'SUPPRESSION_SYNDIC_EN_PLACE')
+          SuBanner(tone: BannerTone.warn, body: context.mup.deleteAccountSyndic)
+        else
+          FormError(_suppressionFail),
+        if (_suppressionFail != null) const SizedBox(height: 12),
+        SubmitButton(key: const ValueKey('supprimer-compte'), label: context.mup.deleteAccount, loading: _suppression, danger: true, fail: _suppressionFail, onPressed: _supprimerCompte),
+        const SizedBox(height: 24),
       ],
     );
   }
