@@ -68,8 +68,14 @@ Tenir la section « État » à jour à chaque étape franchie.
   corrigés (next 15.5.29, cross-spawn 7.1.2).
 - **App Store Connect, 8 déc. 2026 :** disponibilité mondiale (175 territoires) ; notes de revue
   enregistrées (sans compte de démo ni coordonnées de contact). Restent avant l'envoi en revue :
-  captures (images fournies par le propriétaire, à téléverser), compte de démo + coordonnées de
-  contact de revue, déclaration DSA par le titulaire du compte.
+  compte de démo + coordonnées de contact de revue, déclaration DSA par le titulaire du compte.
+- **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
+  résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
+  arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
+  Copies locales non versionnées : `apps/mobile/build/app-store-screenshots/`. Pour les refaire :
+  Supabase local + `npm run db:seed` + `npm run seed:auth`, API sur le port 3001,
+  `flutter build ios --simulator --debug`. Constat : en anglais, le message de Dari sur l'accueil
+  reste en français (capture d'accueil anglaise écartée).
 - **App Privacy publiée le 8 déc. 2026** (validée par le propriétaire) : 8 types de données — nom,
   adresse e-mail, numéro de téléphone, autres informations financières, photos ou vidéos, autre
   contenu utilisateur, identifiant de l'utilisateur, identifiant de l'appareil — tous « fonctionnalité
