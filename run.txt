@@ -1,0 +1,7 @@
+UDID=53F06185-FD9D-4901-B900-E241B9D45EB6
+    iPhone 17 Pro Max (53F06185-FD9D-4901-B900-E241B9D45EB6) (Shutdown) 
+ma.syndicup.app: 25660
+t+15s : app en cours d'exécution
+t+30s : app en cours d'exécution
+t+45s : app en cours d'exécution
+t+60s : app en cours d'exécution
