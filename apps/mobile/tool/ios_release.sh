@@ -7,9 +7,9 @@
 #   bash apps/mobile/tool/ios_release.sh upload [n° build]  # archive + envoi vers App Store Connect
 #
 # Équipe Apple : lue dans le projet Xcode ; sinon passer TEAM_ID=XXXXXXXXXX devant la commande.
-# Envoi : avec le compte Apple connecté dans Xcode (Settings > Accounts). Si ASC_KEY_ID et
-# ASC_ISSUER_ID sont définis (clé .p8 dans ~/.appstoreconnect/private_keys/), l'envoi passe par
-# cette clé API à la place. Aucun secret n'est lu ni écrit dans le dépôt.
+# Signature et envoi : avec le compte Apple connecté dans Xcode (Settings > Accounts). Si ASC_KEY_ID
+# et ASC_ISSUER_ID sont définis (clé .p8 dans ~/.appstoreconnect/private_keys/) : signature manuelle
+# (certificat Apple Distribution au trousseau + profil App Store installé) et envoi par cette clé. Aucun secret n'est lu ni écrit dans le dépôt.
 #
 # Tout ce qui s'affiche est aussi écrit dans apps/mobile/build/ios-release.log.
 set -uo pipefail
@@ -108,11 +108,65 @@ if [ -z "$TEAM" ]; then
 fi
 export FLUTTER_XCODE_DEVELOPMENT_TEAM="$TEAM"
 
-echo "== Archive + .ipa signé (version $NOM_VERSION, build $BUILD_NUMBER)"
-flutter build ipa --release --obfuscate --split-debug-info=build/symbols \
-  --build-name="$NOM_VERSION" --build-number="$BUILD_NUMBER" \
-  --export-options-plist=ios/ExportOptions.plist \
-  "${DEFINES[@]}" || fin "ECHEC — flutter build ipa" 1
+rm -f ios/Flutter/SignatureManuelle.xcconfig
+if [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ]; then
+  # Clé API App Store Connect, sans compte Apple connecté dans Xcode : signature manuelle avec un
+  # certificat « Apple Distribution » présent au trousseau et un profil App Store installé
+  # (PROFIL_APP_STORE, par défaut « SyndicUp App Store »), puis envoi par altool avec la clé.
+  # La signature automatique de Xcode refuse cette clé (« Authentication failed ») : le certificat
+  # et le profil sont créés à part, par l'API App Store Connect ou sur developer.apple.com.
+  CLE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+  [ -f "$CLE" ] || fin "ECHEC — clé introuvable : ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" 2
+  PROFIL="${PROFIL_APP_STORE:-SyndicUp App Store}"
+  security find-identity -v -p codesigning | grep -q "Apple Distribution: .*($TEAM)" \
+    || fin "ECHEC — aucun certificat « Apple Distribution » de l'équipe $TEAM au trousseau" 2
+  # Lu par Release.xcconfig (cible Runner seulement : les pods ne prennent pas de profil).
+  cat > ios/Flutter/SignatureManuelle.xcconfig <<XCCONFIG
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Apple Distribution
+CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution
+PROVISIONING_PROFILE_SPECIFIER = $PROFIL
+XCCONFIG
+  cat > build/ExportOptionsManuel.plist <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key><string>app-store-connect</string>
+	<key>destination</key><string>export</string>
+	<key>signingStyle</key><string>manual</string>
+	<key>teamID</key><string>$TEAM</string>
+	<key>signingCertificate</key><string>Apple Distribution</string>
+	<key>provisioningProfiles</key><dict><key>ma.syndicup.app</key><string>$PROFIL</string></dict>
+	<key>uploadSymbols</key><true/>
+	<key>manageAppVersionAndBuildNumber</key><false/>
+</dict>
+</plist>
+PLIST
+  echo "== Archive, signature manuelle (version $NOM_VERSION, build $BUILD_NUMBER, profil « $PROFIL »)"
+  flutter build ios --release --config-only --no-codesign --obfuscate --split-debug-info=build/symbols \
+    --build-name="$NOM_VERSION" --build-number="$BUILD_NUMBER" \
+    "${DEFINES[@]}" || fin "ECHEC — flutter build ios --config-only" 1
+  rm -rf build/ios/archive/Runner.xcarchive build/ios/ipa
+  xcodebuild archive -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+    -destination 'generic/platform=iOS' -archivePath build/ios/archive/Runner.xcarchive \
+    > build/xcodebuild-archive.log 2>&1
+  ETAT=$?
+  rm -f ios/Flutter/SignatureManuelle.xcconfig
+  if [ $ETAT -ne 0 ]; then
+    grep -E "error:|\*\* ARCHIVE" build/xcodebuild-archive.log | head -30
+    fin "ECHEC — xcodebuild archive (détail : apps/mobile/build/xcodebuild-archive.log)" 1
+  fi
+  xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
+    -exportOptionsPlist build/ExportOptionsManuel.plist -exportPath build/ios/ipa \
+    || fin "ECHEC — export du .ipa" 1
+else
+  echo "== Archive + .ipa signé (version $NOM_VERSION, build $BUILD_NUMBER)"
+  flutter build ipa --release --obfuscate --split-debug-info=build/symbols \
+    --build-name="$NOM_VERSION" --build-number="$BUILD_NUMBER" \
+    --export-options-plist=ios/ExportOptions.plist \
+    "${DEFINES[@]}" || fin "ECHEC — flutter build ipa" 1
+fi
 
 IPA="$(ls -t build/ios/ipa/*.ipa 2>/dev/null | head -1)"
 [ -n "$IPA" ] || fin "ECHEC — archive faite mais aucun .ipa exporté (voir l'erreur de signature ci-dessus)" 1

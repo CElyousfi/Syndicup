@@ -11,7 +11,9 @@ Tenir la section « État » à jour à chaque étape franchie.
   Flutter 3.29.2 (workflow `ios-build`) : `ma.syndicup.app` 1.0.0 (1), SDK `iphoneos26.5`, 67 Mo.
   Lancée sur un iPhone 17 Pro Max simulé : écran d'accueil affiché, toujours en cours d'exécution
   après 60 s, aucune erreur au journal.
-- **Rien n'est signé ni envoyé.** Aucun test sur iPhone réel.
+- **Build 1.0.0 (1) signé et envoyé à App Store Connect le 8 déc. 2026** (envoi accepté, un
+  avertissement : SDK iOS 27 exigé à partir d'avril 2027). `aligner_min_os_flutter.sh` a passé la
+  validation réelle. Traitement par Apple et test TestFlight sur iPhone réel restent à vérifier.
 - **Mac de l'opérateur vérifié (8 déc. 2026)** : MacBook Pro Intel, macOS 26.6.2, Xcode 26.5 (SDK
   `iphoneos26.5`), Flutter 3.29.2, CocoaPods 1.16.2. `check` OK ; `sim` OK sur iPhone 17 Pro Max
   (iOS 26.5), écran d'accueil affiché ; `flutter analyze` : 31 remarques de niveau info, aucune erreur ;
@@ -21,10 +23,15 @@ Tenir la section « État » à jour à chaque étape franchie.
   avec Push Notifications, Time Sensitive Notifications et App Groups. `DEVELOPMENT_TEAM` inscrit dans
   les trois configurations de Runner. Conditions d'App Store Connect acceptées ; fiche « SyndicUp »
   créée (iOS, français, UGS `syndicup-ios`), version 1.0 « À finaliser avant soumission ».
-- **Bloquant pour l'envoi** : Xcode sur ce Mac ne connaît encore qu'une équipe gratuite « Personal
-  Team » d'un autre compte Apple (aucune identité de signature au trousseau). Il faut y ajouter le
-  compte de l'équipe `7WMQ2ZFT77` (Xcode > Settings > Accounts) ou passer par une clé API App Store
-  Connect. Rien n'est signé ni envoyé.
+- **Signature sur ce Mac** : pas de compte Apple de l'équipe dans Xcode (seulement une « Personal
+  Team » d'un autre compte). La signature et l'envoi passent par une clé API App Store Connect (rôle
+  Gestionnaire d'apps) rangée hors dépôt dans `~/.appstoreconnect/private_keys/`. La signature
+  automatique de Xcode refuse cette clé (« Authentication failed ») : le script signe donc à la main
+  avec un certificat « Apple Distribution » (trousseau dédié
+  `~/.appstoreconnect/signing/syndicup-signing.keychain-db`, à déverrouiller avant un build) et le
+  profil « SyndicUp App Store », tous deux créés par l'API le 8 déc. 2026, valables jusqu'au
+  8 déc. 2027. L'App Group est rattaché à l'App ID. Une première clé API, dont le fichier n'a pas pu
+  être récupéré, reste à révoquer dans App Store Connect.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
@@ -55,7 +62,9 @@ TEAM_ID=XXXXXXXXXX bash apps/mobile/tool/ios_release.sh upload 1   # archive + e
   cible Runner.
 - Envoi : avec le compte Apple connecté dans Xcode (Settings > Accounts). Avec une clé API App Store
   Connect : `.p8` dans `~/.appstoreconnect/private_keys/`, puis `ASC_KEY_ID=… ASC_ISSUER_ID=…` devant la
-  commande. Augmenter le numéro de build à chaque envoi.
+  commande ; le script signe alors à la main (certificat Apple Distribution au trousseau, profil
+  `PROFIL_APP_STORE`, par défaut « SyndicUp App Store ») et envoie par `altool`. Augmenter le numéro de
+  build à chaque envoi.
 - Le simulateur est toujours construit en x86_64 (ML Kit n'a pas de tranche arm64 pour simulateur) :
   exécuté par Rosetta sur un Mac Apple Silicon ; sur un Mac Intel, sans cette exclusion, le build
   échoue sur « Module 'mobile_scanner' not found ».
