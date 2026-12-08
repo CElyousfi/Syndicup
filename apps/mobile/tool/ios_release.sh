@@ -27,17 +27,37 @@ FLUTTER_ATTENDU="3.29.2"
 
 fin() { echo; echo "== RESULTAT: $1"; echo "(journal : apps/mobile/$LOG)"; exit "${2:-0}"; }
 
+case "$MODE" in check|sim|build|upload) ;; *) fin "ECHEC — mode inconnu : $MODE (check | sim | build | upload)" 2 ;; esac
+
 echo "== $(date '+%Y-%m-%d %H:%M:%S') mode=$MODE build=$BUILD_NUMBER"
 echo "== Outils"
 sw_vers 2>&1
 uname -m
-for outil in xcodebuild flutter pod git; do
+for outil in xcodebuild pod git; do
   command -v "$outil" >/dev/null 2>&1 || fin "ECHEC — '$outil' introuvable dans le PATH" 2
 done
 xcodebuild -version 2>&1
 xcode-select -p 2>&1
-flutter --version 2>&1
 echo "CocoaPods $(pod --version 2>&1)"
+
+# Flutter : la version du projet est épinglée (pubspec.lock, intégration continue). Si celle du Mac
+# diffère ou manque, une copie privée est installée à part — le Flutter du Mac n'est pas touché.
+FLUTTER_ICI="$(flutter --version 2>/dev/null | head -1 | awk '{print $2}')"
+if [ "$FLUTTER_ICI" != "$FLUTTER_ATTENDU" ]; then
+  COPIE="$HOME/Library/Caches/syndicup/flutter-$FLUTTER_ATTENDU"
+  echo "Flutter du Mac : ${FLUTTER_ICI:-absent} — utilisation de la copie épinglée $COPIE"
+  if [ ! -x "$COPIE/bin/flutter" ]; then
+    [ "$MODE" = "check" ] && echo "(elle sera téléchargée au premier 'sim', 'build' ou 'upload' : environ 1 Go)"
+    if [ "$MODE" != "check" ]; then
+      mkdir -p "$(dirname "$COPIE")"
+      git clone --depth 1 -b "$FLUTTER_ATTENDU" https://github.com/flutter/flutter.git "$COPIE" \
+        || fin "ECHEC — téléchargement de Flutter $FLUTTER_ATTENDU" 1
+    fi
+  fi
+  [ -x "$COPIE/bin/flutter" ] && export PATH="$COPIE/bin:$PATH"
+fi
+command -v flutter >/dev/null 2>&1 || { [ "$MODE" = "check" ] || fin "ECHEC — Flutter introuvable" 2; }
+command -v flutter >/dev/null 2>&1 && flutter --version 2>&1
 git rev-parse --abbrev-ref HEAD 2>&1
 git log -1 --format='%h %s' 2>&1
 
@@ -45,8 +65,6 @@ XCODE_MAJOR="$(xcodebuild -version 2>/dev/null | head -1 | awk '{print $2}' | cu
 if [ -z "$XCODE_MAJOR" ] || [ "$XCODE_MAJOR" -lt 26 ]; then
   fin "ECHEC — Xcode ${XCODE_MAJOR:-?} : l'App Store n'accepte que les builds faits avec Xcode 26 ou plus récent" 2
 fi
-FLUTTER_ICI="$(flutter --version 2>/dev/null | head -1 | awk '{print $2}')"
-[ "$FLUTTER_ICI" = "$FLUTTER_ATTENDU" ] || echo "ATTENTION — Flutter $FLUTTER_ICI ici, $FLUTTER_ATTENDU en intégration continue."
 
 echo "== Signature"
 security find-identity -v -p codesigning 2>&1 | sed -E 's/[0-9A-F]{40}/<empreinte>/' || true
@@ -54,7 +72,7 @@ TEAM_PROJET="$(grep -m1 -E 'DEVELOPMENT_TEAM = ' ios/Runner.xcodeproj/project.pb
 TEAM="${TEAM_ID:-$TEAM_PROJET}"
 echo "Equipe Apple : ${TEAM:-<non définie>}"
 
-[ "$MODE" = "check" ] && fin "OK — outils prêts (Xcode $XCODE_MAJOR, Flutter $FLUTTER_ICI)"
+[ "$MODE" = "check" ] && fin "OK — outils prêts (Xcode $(xcodebuild -version | head -1 | awk '{print $2}'), équipe ${TEAM:-à préciser})"
 
 NOM_VERSION="$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')"
 DEFINES=(--dart-define=API_BASE_URL="$API_BASE_URL" --dart-define=WEB_BASE_URL="$WEB_BASE_URL" --dart-define=APP_VERSION="$NOM_VERSION")
@@ -64,13 +82,23 @@ flutter pub get || fin "ECHEC — flutter pub get" 1
 
 if [ "$MODE" = "sim" ]; then
   echo "== Simulateur"
-  UDID="$(xcrun simctl list devices available | grep -E '^\s+iPhone' | grep -v -i 'se ' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"
+  # ML Kit 7.0 (mobile_scanner 6) n'a pas de tranche arm64 pour simulateur : sur un Mac Apple
+  # Silicon le build est fait en x86_64 et exécuté par Rosetta. Rien à faire sur un Mac Intel.
+  [ "$(uname -m)" = "arm64" ] && export FLUTTER_XCODE_EXCLUDED_ARCHS=arm64
+  flutter build ios --simulator --debug "${DEFINES[@]}" || fin "ECHEC — build simulateur" 1
+  LISTE="$(xcrun simctl list devices available)"
+  UDID="$(echo "$LISTE" | grep -E 'iPhone .*Pro Max' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"
+  [ -n "$UDID" ] || UDID="$(echo "$LISTE" | grep -E '^[[:space:]]+iPhone' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"
   [ -n "$UDID" ] || fin "ECHEC — aucun simulateur iPhone installé (Xcode > Settings > Components)" 1
+  echo "$LISTE" | grep "$UDID"
   xcrun simctl boot "$UDID" 2>/dev/null || true
   open -a Simulator
-  echo "Lancement sur $UDID (q pour quitter)"
-  flutter run -d "$UDID" "${DEFINES[@]}"
-  fin "simulateur fermé"
+  xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1 || true
+  xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app || fin "ECHEC — installation sur le simulateur" 1
+  xcrun simctl launch "$UDID" ma.syndicup.app || fin "ECHEC — lancement sur le simulateur" 1
+  sleep 20
+  xcrun simctl io "$UDID" screenshot build/ios-simulateur.png >/dev/null 2>&1 || true
+  fin "OK — SyndicUp tourne dans le simulateur (capture : apps/mobile/build/ios-simulateur.png)"
 fi
 
 if [ -z "$TEAM" ]; then
@@ -104,5 +132,3 @@ if [ "$MODE" = "upload" ]; then
   fi
   fin "OK — build $NOM_VERSION ($BUILD_NUMBER) envoyé ; il apparaît dans TestFlight après traitement par Apple"
 fi
-
-fin "ECHEC — mode inconnu : $MODE (check | sim | build | upload)" 2
