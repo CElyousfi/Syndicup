@@ -82,9 +82,11 @@ flutter pub get || fin "ECHEC — flutter pub get" 1
 
 if [ "$MODE" = "sim" ]; then
   echo "== Simulateur"
-  # ML Kit 7.0 (mobile_scanner 6) n'a pas de tranche arm64 pour simulateur : sur un Mac Apple
-  # Silicon le build est fait en x86_64 et exécuté par Rosetta. Rien à faire sur un Mac Intel.
-  [ "$(uname -m)" = "arm64" ] && export FLUTTER_XCODE_EXCLUDED_ARCHS=arm64
+  # ML Kit 7.0 (mobile_scanner 6) n'a pas de tranche arm64 pour simulateur : le build est fait en
+  # x86_64 (exécuté par Rosetta sur un Mac Apple Silicon). À exclure aussi sur un Mac Intel :
+  # « flutter build ios --simulator » y construit les deux tranches et bute sur
+  # « Module 'mobile_scanner' not found ».
+  export FLUTTER_XCODE_EXCLUDED_ARCHS=arm64
   flutter build ios --simulator --debug "${DEFINES[@]}" || fin "ECHEC — build simulateur" 1
   LISTE="$(xcrun simctl list devices available)"
   UDID="$(echo "$LISTE" | grep -E 'iPhone .*Pro Max' | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"

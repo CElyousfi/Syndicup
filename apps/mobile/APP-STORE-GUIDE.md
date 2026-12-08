@@ -13,7 +13,16 @@ Tenir la section « État » à jour à chaque étape franchie.
   après 60 s, aucune erreur au journal.
 - **Rien n'est signé ni envoyé.** `DEVELOPMENT_TEAM` absent du projet. Aucun App ID ni fiche App Store
   Connect créés. Aucun test sur iPhone réel.
-- Non vérifié : version de Xcode sur le Mac de l'opérateur (il faut 26 ou plus récent).
+- **Mac de l'opérateur vérifié (8 déc. 2026)** : MacBook Pro Intel, macOS 26.6.2, Xcode 26.5 (SDK
+  `iphoneos26.5`), Flutter 3.29.2, CocoaPods 1.16.2. `check` OK ; `sim` OK sur iPhone 17 Pro Max
+  (iOS 26.5), écran d'accueil affiché ; `flutter analyze` : 31 remarques de niveau info, aucune erreur ;
+  `flutter test` : 198 tests réussis.
+- **Bloquant pour la signature** : Xcode sur ce Mac ne connaît qu'une équipe gratuite « Personal Team »
+  (aucune identité de signature au trousseau). Une équipe gratuite ne peut ni créer l'App ID avec ses
+  capacités ni envoyer vers App Store Connect : il faut l'adhésion payante à l'Apple Developer Program
+  (compte ajouté dans Xcode > Settings > Accounts, ou clé API App Store Connect). `DEVELOPMENT_TEAM`
+  n'est donc pas encore inscrit.
+- Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
 
 ## Décisions prises pour la 1.0 (réversibles)
 
@@ -42,8 +51,9 @@ TEAM_ID=XXXXXXXXXX bash apps/mobile/tool/ios_release.sh upload 1   # archive + e
 - Envoi : avec le compte Apple connecté dans Xcode (Settings > Accounts). Avec une clé API App Store
   Connect : `.p8` dans `~/.appstoreconnect/private_keys/`, puis `ASC_KEY_ID=… ASC_ISSUER_ID=…` devant la
   commande. Augmenter le numéro de build à chaque envoi.
-- Sur un Mac Apple Silicon, le simulateur est construit en x86_64 (ML Kit n'a pas de tranche arm64
-  pour simulateur) et exécuté par Rosetta.
+- Le simulateur est toujours construit en x86_64 (ML Kit n'a pas de tranche arm64 pour simulateur) :
+  exécuté par Rosetta sur un Mac Apple Silicon ; sur un Mac Intel, sans cette exclusion, le build
+  échoue sur « Module 'mobile_scanner' not found ».
 
 ## Reste à faire, dans l'ordre
 
