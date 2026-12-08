@@ -19,6 +19,18 @@ final class LiveActivityBridge: NSObject, FlutterStreamHandler {
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? { sink = events; return nil }
   func onCancel(withArguments arguments: Any?) -> FlutterError? { sink = nil; return nil }
 
+  /// `end(_:dismissalPolicy:)` n'existe qu'à partir d'iOS 16.2 ; iOS 16.1 garde l'ancienne signature.
+  @available(iOS 16.1, *)
+  private func terminer(_ act: Activity<SyndicUpActivityAttributes>) {
+    Task {
+      if #available(iOS 16.2, *) {
+        await act.end(nil, dismissalPolicy: .immediate)
+      } else {
+        await act.end(using: nil, dismissalPolicy: .immediate)
+      }
+    }
+  }
+
   private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     guard #available(iOS 16.1, *) else { result(nil); return }
     switch call.method {
@@ -38,7 +50,7 @@ final class LiveActivityBridge: NSObject, FlutterStreamHandler {
       let cle = "\(type):\(objetId)"
       // Une seule activité par objet : on termine l'ancienne.
       for act in Activity<SyndicUpActivityAttributes>.activities where act.attributes.objetId == objetId {
-        Task { await act.end(nil, dismissalPolicy: .immediate) }
+        terminer(act)
       }
       do {
         let activity: Activity<SyndicUpActivityAttributes>
@@ -61,7 +73,7 @@ final class LiveActivityBridge: NSObject, FlutterStreamHandler {
     case "end":
       let id = (call.arguments as? [String: Any])?["id"] as? String
       for act in Activity<SyndicUpActivityAttributes>.activities where id == nil || act.id == id {
-        Task { await act.end(nil, dismissalPolicy: .immediate) }
+        terminer(act)
       }
       result(nil)
     default:
