@@ -73,7 +73,11 @@ jobs:
             echo "== Taille"
             du -sh "$APP"
           } 2>&1 | tee "$RUNNER_TEMP/out/bundle.txt"
-          cp ios/Podfile.lock "$RUNNER_TEMP/out/Podfile.lock"
+          # Fichiers que `pod install` écrit : à verser dans le dépôt pour des builds reproductibles.
+          mkdir -p "$RUNNER_TEMP/out/pods"
+          cp ios/Podfile.lock "$RUNNER_TEMP/out/pods/Podfile.lock"
+          cp ios/Runner.xcodeproj/project.pbxproj "$RUNNER_TEMP/out/pods/project.pbxproj"
+          cp ios/Runner.xcworkspace/contents.xcworkspacedata "$RUNNER_TEMP/out/pods/contents.xcworkspacedata"
       - name: Publier sur ci-out/ios
         if: always()
         run: |
