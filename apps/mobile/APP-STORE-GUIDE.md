@@ -50,11 +50,19 @@ Tenir la section « État » à jour à chaque étape franchie.
   (syndic via `POST /users/{id}/anonymize`, ou job mensuel selon `retention_desactivation_mois`),
   parce qu'un délai fixe est une valeur légale à confirmer (`docs/LEGAL_QUESTIONS_BRIEF.md` §5.1).
   Vérifié : `tsc`, `eslint`, 488 tests API (Supabase local), `flutter analyze`, 201 tests Flutter.
-  Reste : déployer l'API (l'endpoint doit exister en production avant la revue), envoyer un build
-  1.0.0 (2) qui contient l'écran, puis le rattacher à la version dans App Store Connect. Limites
+  **Build 1.0.0 (2) envoyé, traité par Apple et rattaché à la version 1.0.0** (il contient l'écran).
+  Reste : déployer l'API — l'endpoint doit exister en production avant la revue, donc après fusion
+  de la PR dans `main`. Limites
   connues : la session Supabase n'est pas révoquée côté serveur (l'app se déconnecte elle-même ; un
   jeton encore valide ne donne plus accès à aucune résidence), le syndic n'est pas notifié de la
   demande, et aucun écran ne permet encore de réactiver un compte.
+- **Fiche complétée le 8 déc. 2026 :** arabe (`ar-SA` : nom, sous-titre, description, mots-clés,
+  texte promotionnel — traduction à faire relire par un arabophone) ; classification d'âge déclarée
+  (tout à « aucun / non », sauf contenu généré par les utilisateurs = oui, à cause des commentaires
+  d'annonces). Restent : captures, App Privacy, pays, compte de démo, notes de revue, testeurs
+  TestFlight.
+- **GitHub :** `gh` installé et connecté sur ce Mac (compte du dépôt) ; les commits de la branche
+  sont poussés.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
