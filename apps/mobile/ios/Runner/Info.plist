@@ -14,7 +14,7 @@
 	<string>6.0</string>
 	<!-- Ouverture depuis un widget (home_widget) : syndicup://widget?route=/…&homeWidget -->
 	<!-- Live Activities (M26) : séance d'AG, paiement, incident — écran verrouillé + île dynamique. -->
-	<!-- Liens https://app.syndicup.pro/… et syndicup:/// → route initiale du routeur Flutter. -->
+	<!-- Liens https://app.syndicup.ma/… et syndicup:/// → route initiale du routeur Flutter. -->
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
 	<key>NSSupportsLiveActivities</key>
@@ -85,6 +85,8 @@
 	<string>SyndicUp utilise l'appareil photo pour joindre des photos à un signalement d'incident et scanner le QR code d'invitation de votre immeuble.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>SyndicUp accède à vos photos pour joindre une image à un signalement d'incident ou téléverser un document.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>SyndicUp enregistre dans vos photos l'image ou le document que vous choisissez de sauvegarder depuis le menu de partage.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

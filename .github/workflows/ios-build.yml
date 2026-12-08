@@ -1,0 +1,91 @@
+# Build iOS de vérification (sans signature) sur un Mac hébergé par GitHub.
+#
+# But : savoir si l'app compile avec le Xcode exigé par l'App Store (26+) avant de toucher au Mac
+# de l'opérateur. Aucun secret ici : la signature et l'envoi vers App Store Connect se font sur le
+# Mac (apps/mobile/tool/ios_release.sh), avec le compte Apple de l'opérateur.
+# Les logs bruts n'étant pas lisibles depuis l'espace de travail de l'agent, le résultat est poussé
+# sur la branche orpheline `ci-out/ios` (écrasée à chaque run), comme `ci-out/android`.
+name: ios-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release/ios-*"]
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.2"
+          channel: stable
+          cache: true
+      - name: Outils
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          {
+            sw_vers
+            xcodebuild -version
+            flutter --version
+            pod --version
+          } 2>&1 | tee "$RUNNER_TEMP/out/versions.txt"
+      - run: flutter pub get
+      - name: Version
+        id: v
+        run: |
+          echo "name=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')" >> "$GITHUB_OUTPUT"
+      - name: Build iOS release (sans signature)
+        id: build
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign \
+            --dart-define=API_BASE_URL=https://api.syndicup.ma/v1 \
+            --dart-define=WEB_BASE_URL=https://app.syndicup.ma \
+            --dart-define=APP_VERSION=${{ steps.v.outputs.name }} \
+            2>&1 | tee "$RUNNER_TEMP/out/build-ios.log"
+      - name: Contrôles du bundle
+        if: success()
+        run: |
+          APP=build/ios/iphoneos/Runner.app
+          {
+            echo "== Info.plist"
+            for k in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName DTXcode UIDeviceFamily; do
+              printf '%s = ' "$k"; /usr/libexec/PlistBuddy -c "Print :$k" "$APP/Info.plist" 2>&1 | tr '\n' ' '; echo
+            done
+            echo "== Frameworks (MinimumOSVersion)"
+            for f in "$APP"/Frameworks/*.framework; do
+              printf '%s = ' "$(basename "$f")"; /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$f/Info.plist" 2>&1
+            done
+            echo "== Manifestes de confidentialité"
+            find "$APP" -name 'PrivacyInfo.xcprivacy' | sed "s|$APP/||"
+            echo "== Taille"
+            du -sh "$APP"
+          } 2>&1 | tee "$RUNNER_TEMP/out/bundle.txt"
+          cp ios/Podfile.lock "$RUNNER_TEMP/out/Podfile.lock"
+      - name: Publier sur ci-out/ios
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          echo "${{ steps.build.outcome }}" > "$OUT/STATUS"
+          echo "${GITHUB_SHA}" > "$OUT/SOURCE_SHA"
+          # Extrait lisible des erreurs (le log complet reste à côté).
+          grep -n -E "error:|Error:|Error \(Xcode\)|fatal error|\*\* BUILD FAILED|Could not|CocoaPods could not|Encountered error|Swift Compiler Error|ld: |Undefined symbol" "$OUT/build-ios.log" | head -200 > "$OUT/errors.txt" || true
+          cd "$OUT"
+          git init -q -b ci-out/ios
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ios build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-out/ios
