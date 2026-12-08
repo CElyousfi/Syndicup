@@ -13,7 +13,9 @@ Tenir la section « État » à jour à chaque étape franchie.
   après 60 s, aucune erreur au journal.
 - **Build 1.0.0 (1) signé et envoyé à App Store Connect le 8 déc. 2026** (envoi accepté, un
   avertissement : SDK iOS 27 exigé à partir d'avril 2027). `aligner_min_os_flutter.sh` a passé la
-  validation réelle. Traitement par Apple et test TestFlight sur iPhone réel restent à vérifier.
+  validation réelle. Traitement par Apple terminé : build valide, iOS 15.5 minimum, conformité export
+  réglée par `ITSAppUsesNonExemptEncryption`, « prêt pour les tests internes » dans TestFlight. Reste :
+  créer un groupe de test interne et essayer sur un iPhone réel.
 - **Mac de l'opérateur vérifié (8 déc. 2026)** : MacBook Pro Intel, macOS 26.6.2, Xcode 26.5 (SDK
   `iphoneos26.5`), Flutter 3.29.2, CocoaPods 1.16.2. `check` OK ; `sim` OK sur iPhone 17 Pro Max
   (iOS 26.5), écran d'accueil affiché ; `flutter analyze` : 31 remarques de niveau info, aucune erreur ;
@@ -30,8 +32,7 @@ Tenir la section « État » à jour à chaque étape franchie.
   avec un certificat « Apple Distribution » (trousseau dédié
   `~/.appstoreconnect/signing/syndicup-signing.keychain-db`, à déverrouiller avant un build) et le
   profil « SyndicUp App Store », tous deux créés par l'API le 8 déc. 2026, valables jusqu'au
-  8 déc. 2027. L'App Group est rattaché à l'App ID. Une première clé API, dont le fichier n'a pas pu
-  être récupéré, reste à révoquer dans App Store Connect.
+  8 déc. 2027. L'App Group est rattaché à l'App ID.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 - Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
