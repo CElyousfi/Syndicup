@@ -68,8 +68,13 @@ Tenir la section « État » à jour à chaque étape franchie.
   corrigés (next 15.5.29, cross-spawn 7.1.2).
 - **App Store Connect, 8 déc. 2026 :** disponibilité mondiale (175 territoires) ; notes de revue
   enregistrées (sans compte de démo ni coordonnées de contact). Restent avant l'envoi en revue :
-  captures (images fournies par le propriétaire, à téléverser), App Privacy (brouillon à valider),
-  compte de démo + coordonnées de contact de revue, déclaration DSA par le titulaire du compte.
+  captures (images fournies par le propriétaire, à téléverser), compte de démo + coordonnées de
+  contact de revue, déclaration DSA par le titulaire du compte.
+- **App Privacy publiée le 8 déc. 2026** (validée par le propriétaire) : 8 types de données — nom,
+  adresse e-mail, numéro de téléphone, autres informations financières, photos ou vidéos, autre
+  contenu utilisateur, identifiant de l'utilisateur, identifiant de l'appareil — tous « fonctionnalité
+  de l'app », liés à l'identité, aucun suivi. À mettre à jour si un SDK d'analyse ou de publicité est
+  ajouté.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
 
