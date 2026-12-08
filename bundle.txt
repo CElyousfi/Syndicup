@@ -1,0 +1,81 @@
+== Info.plist
+CFBundleIdentifier = ma.syndicup.app 
+CFBundleShortVersionString = 1.0.0 
+CFBundleVersion = 1 
+MinimumOSVersion = 15.5 
+DTSDKName = iphoneos26.5 
+DTXcode = 2660 
+UIDeviceFamily = Array {     1 } 
+== Frameworks (MinimumOSVersion)
+App.framework = 15.5
+audioplayers_darwin.framework = 15.5
+battery_plus.framework = 15.5
+connectivity_plus.framework = 15.5
+device_info_plus.framework = 15.5
+DKImagePickerController.framework = 15.5
+DKPhotoGallery.framework = 15.5
+FBLPromises.framework = 15.5
+file_picker.framework = 15.5
+FirebaseCore.framework = 15.5
+FirebaseCoreInternal.framework = 15.5
+FirebaseInstallations.framework = 15.5
+FirebaseMessaging.framework = 15.5
+flutter_local_notifications.framework = 15.5
+flutter_secure_storage.framework = 15.5
+Flutter.framework = 15.5
+GoogleDataTransport.framework = 15.5
+GoogleToolboxForMac.framework = 15.5
+GoogleUtilities.framework = 15.5
+GTMSessionFetcher.framework = 15.5
+home_widget.framework = 15.5
+image_picker_ios.framework = 15.5
+local_auth_darwin.framework = 15.5
+nanopb.framework = 15.5
+package_info_plus.framework = 15.5
+path_provider_foundation.framework = 15.5
+pdfx.framework = 15.5
+quick_actions_ios.framework = 15.5
+SDWebImage.framework = 15.5
+share_plus.framework = 15.5
+shared_preferences_foundation.framework = 15.5
+sqlite3_flutter_libs.framework = 15.5
+sqlite3.framework = 15.5
+SwiftyGif.framework = 15.5
+url_launcher_ios.framework = 15.5
+video_player_avfoundation.framework = 15.5
+== Manifestes de confidentialité
+mobile_scanner_privacy.bundle/PrivacyInfo.xcprivacy
+PrivacyInfo.xcprivacy
+Frameworks/GoogleDataTransport.framework/GoogleDataTransport_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/image_picker_ios.framework/image_picker_ios_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher_Core_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/FBLPromises.framework/FBLPromises_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/local_auth_darwin.framework/local_auth_darwin_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/quick_actions_ios.framework/quick_actions_ios_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/video_player_avfoundation.framework/video_player_avfoundation_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/FirebaseCore.framework/FirebaseCore_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/GoogleUtilities.framework/GoogleUtilities_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/Flutter.framework/PrivacyInfo.xcprivacy
+Frameworks/FirebaseMessaging.framework/FirebaseMessaging_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/DKImagePickerController.framework/DKImagePickerController.bundle/PrivacyInfo.xcprivacy
+Frameworks/SwiftyGif.framework/SwiftyGif.bundle/PrivacyInfo.xcprivacy
+Frameworks/GoogleToolboxForMac.framework/GoogleToolboxForMac_Logger_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/GoogleToolboxForMac.framework/GoogleToolboxForMac_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/nanopb.framework/nanopb_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/url_launcher_ios.framework/url_launcher_ios_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/battery_plus.framework/battery_plus_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/device_info_plus.framework/device_info_plus_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/flutter_secure_storage.framework/flutter_secure_storage.bundle/PrivacyInfo.xcprivacy
+Frameworks/share_plus.framework/share_plus_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/DKPhotoGallery.framework/DKPhotoGallery.bundle/PrivacyInfo.xcprivacy
+Frameworks/FirebaseInstallations.framework/FirebaseInstallations_Privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/package_info_plus.framework/package_info_plus_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/SDWebImage.framework/SDWebImage.bundle/PrivacyInfo.xcprivacy
+Frameworks/connectivity_plus.framework/connectivity_plus_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/file_picker.framework/file_picker_ios_privacy.bundle/PrivacyInfo.xcprivacy
+Frameworks/flutter_local_notifications.framework/flutter_local_notifications_privacy.bundle/PrivacyInfo.xcprivacy
+== Taille
+ 65M	build/ios/iphoneos/Runner.app
