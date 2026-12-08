@@ -114,8 +114,13 @@ jobs:
       - run: flutter pub get
       - name: Build simulateur (debug)
         id: build
+        # ML Kit 7.0 (mobile_scanner 6) n'a pas de tranche arm64 pour simulateur : build x86_64,
+        # exécuté par Rosetta sur les Mac Apple Silicon (natif sur un Mac Intel).
+        env:
+          FLUTTER_XCODE_EXCLUDED_ARCHS: arm64
         run: |
           mkdir -p "$RUNNER_TEMP/sim"
+          softwareupdate --install-rosetta --agree-to-license >/dev/null 2>&1 || true
           set -o pipefail
           flutter build ios --simulator --debug \
             --dart-define=API_BASE_URL=https://api.syndicup.ma/v1 \
