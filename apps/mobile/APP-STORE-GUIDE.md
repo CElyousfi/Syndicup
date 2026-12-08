@@ -63,9 +63,15 @@ Tenir la section « État » à jour à chaque étape franchie.
   TestFlight.
 - **GitHub :** `gh` installé et connecté sur ce Mac (compte du dépôt) ; les commits de la branche
   sont poussés.
+- **PR #28 fusionnée dans `main` le 8 déc. 2026** (accord explicite du propriétaire) ; l'API de
+  production sert `POST /users/me/suppression` (vérifié : 401 sans jeton). Avis critiques `npm audit`
+  corrigés (next 15.5.29, cross-spawn 7.1.2).
+- **App Store Connect, 8 déc. 2026 :** disponibilité mondiale (175 territoires) ; notes de revue
+  enregistrées (sans compte de démo ni coordonnées de contact). Restent avant l'envoi en revue :
+  captures (images fournies par le propriétaire, à téléverser), App Privacy (brouillon à valider),
+  compte de démo + coordonnées de contact de revue, déclaration DSA par le titulaire du compte.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
-- Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
 
 ## Décisions prises pour la 1.0 (réversibles)
 
