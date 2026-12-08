@@ -93,3 +93,73 @@ jobs:
           git add -A
           git commit -q -m "ios build ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-out/ios
+
+  # L'app démarre-t-elle ? Build debug pour simulateur, lancement, captures d'écran.
+  # Résultat sur la branche orpheline `ci-out/ios-sim`.
+  simulateur:
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.2"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build simulateur (debug)
+        id: build
+        run: |
+          mkdir -p "$RUNNER_TEMP/sim"
+          set -o pipefail
+          flutter build ios --simulator --debug \
+            --dart-define=API_BASE_URL=https://api.syndicup.ma/v1 \
+            --dart-define=WEB_BASE_URL=https://app.syndicup.ma \
+            --dart-define=APP_VERSION=1.0.0 \
+            2>&1 | tee "$RUNNER_TEMP/sim/build-sim.log"
+      - name: Lancer sur un iPhone simulé
+        id: run
+        if: success()
+        run: |
+          OUT="$RUNNER_TEMP/sim"
+          xcrun simctl list devices available > "$OUT/devices.txt"
+          UDID="$(grep -E 'iPhone .*Pro Max' "$OUT/devices.txt" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"
+          [ -n "$UDID" ] || UDID="$(grep -E '^\s+iPhone' "$OUT/devices.txt" | tail -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')"
+          echo "UDID=$UDID" | tee "$OUT/run.txt"
+          grep "$UDID" "$OUT/devices.txt" | tee -a "$OUT/run.txt"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$UDID" ma.syndicup.app 2>&1 | tee -a "$OUT/run.txt"
+          for i in 1 2 3 4; do
+            sleep 15
+            xcrun simctl io "$UDID" screenshot "$OUT/ecran-$i.png" 2>&1 | tail -1
+            if xcrun simctl spawn "$UDID" launchctl list | grep -q "ma.syndicup.app"; then
+              echo "t+$((i*15))s : app en cours d'exécution" | tee -a "$OUT/run.txt"
+            else
+              echo "t+$((i*15))s : APP ARRETEE" | tee -a "$OUT/run.txt"
+            fi
+          done
+          # Journal de l'app (erreurs Flutter / plugins au démarrage) et rapports de plantage éventuels.
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Runner"' --style compact 2>/dev/null | tail -300 > "$OUT/app.log" || true
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i runner | tee -a "$OUT/run.txt" || true
+          for f in ~/Library/Logs/DiagnosticReports/Runner*; do [ -f "$f" ] && head -120 "$f" > "$OUT/crash-$(basename "$f").txt"; done || true
+      - name: Publier sur ci-out/ios-sim
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/sim"
+          echo "build=${{ steps.build.outcome }} run=${{ steps.run.outcome }}" > "$OUT/STATUS"
+          echo "${GITHUB_SHA}" > "$OUT/SOURCE_SHA"
+          grep -n -E "error:|Error:|Error \(Xcode\)|fatal error|BUILD FAILED|Could not|Swift Compiler Error|ld: |Undefined symbol|building for" "$OUT/build-sim.log" | head -100 > "$OUT/errors.txt" || true
+          cd "$OUT"
+          git init -q -b ci-out/ios-sim
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ios simulator ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-out/ios-sim
