@@ -5,7 +5,7 @@ Tenir la section « État » à jour à chaque étape franchie.
 
 > Dépôt public : ne jamais y verser d'identifiant (compte de démo, mot de passe, clé `.p8`, jeton).
 
-## État (8 déc. 2026)
+## État (9 déc. 2026)
 
 - **L'app compile et démarre.** Build release sans signature réussi sur macOS 26.7.2 / Xcode 26.6 /
   Flutter 3.29.2 (workflow `ios-build`) : `ma.syndicup.app` 1.0.0 (1), SDK `iphoneos26.5`, 67 Mo.
@@ -72,10 +72,16 @@ Tenir la section « État » à jour à chaque étape franchie.
 - **Résidence de démo créée en production le 8 déc. 2026** (« Démo — Résidence Al Amal », données
   fictives, bouton « Créer une démo » de `/fr/admin`) ; elle est purgée le **8 mars 2027** : la
   recréer avant cette date tant que l'app est en revue ou publiée. Le code d'invitation SYNDIC
-  expire le 7 janv. 2027. Restent : compte syndic de démo (depuis ce code), puis invitations
-  résident émises par ce syndic — une pour le compte de démo de la revue, une de réserve pour que
-  la revue teste l'inscription. Le SUPER_ADMIN ne peut pas agir dans la résidence de démo (tenant
-  absent de son jeton). Codes et identifiants : uniquement dans App Store Connect.
+  expire le 7 janv. 2027. **Comptes créés le 9 déc. 2026** (mots de passe saisis par le titulaire,
+  jamais dans le dépôt) : un syndic de démo et un copropriétaire de démo pour la revue, plus une
+  invitation copropriétaire de réserve (valable jusqu'au 7 janv. 2027) pour que la revue teste
+  l'inscription. Connexion du compte de revue vérifiée dans le simulateur sur les serveurs de
+  production (`flutter build ios --simulator --debug` avec les dart-defines `.ma`) : accueil,
+  affichage et relevé s'ouvrent. Constat : accepter une invitation copropriétaire ne rattache pas
+  le lot (aucune ligne `lot_proprietaire`) ; le compte de revue affiche donc 0 lot et un relevé
+  vide tant que le syndic de démo ne l'a pas rattaché depuis « Lots ». Le SUPER_ADMIN ne peut pas
+  agir dans la résidence de démo (tenant absent de son jeton). Codes et identifiants : uniquement
+  dans App Store Connect. Flutter n'est pas dans le PATH par défaut : `~/development/flutter/bin`.
 - **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
   résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
   arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
