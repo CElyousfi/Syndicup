@@ -5,7 +5,7 @@ Tenir la section « État » à jour à chaque étape franchie.
 
 > Dépôt public : ne jamais y verser d'identifiant (compte de démo, mot de passe, clé `.p8`, jeton).
 
-## État (8 déc. 2026)
+## État (9 déc. 2026)
 
 - **L'app compile et démarre.** Build release sans signature réussi sur macOS 26.7.2 / Xcode 26.6 /
   Flutter 3.29.2 (workflow `ios-build`) : `ma.syndicup.app` 1.0.0 (1), SDK `iphoneos26.5`, 67 Mo.
@@ -63,9 +63,48 @@ Tenir la section « État » à jour à chaque étape franchie.
   TestFlight.
 - **GitHub :** `gh` installé et connecté sur ce Mac (compte du dépôt) ; les commits de la branche
   sont poussés.
+- **PR #28 fusionnée dans `main` le 8 déc. 2026** (accord explicite du propriétaire) ; l'API de
+  production sert `POST /users/me/suppression` (vérifié : 401 sans jeton). Avis critiques `npm audit`
+  corrigés (next 15.5.29, cross-spawn 7.1.2).
+- **App Store Connect, 8 déc. 2026 :** disponibilité mondiale (175 territoires) ; notes de revue
+  enregistrées (sans compte de démo ni coordonnées de contact). Restent avant l'envoi en revue :
+  compte de démo + coordonnées de contact de revue, déclaration DSA par le titulaire du compte.
+- **Résidence de démo créée en production le 8 déc. 2026** (« Démo — Résidence Al Amal », données
+  fictives, bouton « Créer une démo » de `/fr/admin`) ; elle est purgée le **8 mars 2027** : la
+  recréer avant cette date tant que l'app est en revue ou publiée. Le code d'invitation SYNDIC
+  expire le 7 janv. 2027. **Comptes créés le 9 déc. 2026** (mots de passe saisis par le titulaire,
+  jamais dans le dépôt) : un syndic de démo et un copropriétaire de démo pour la revue, plus une
+  invitation copropriétaire de réserve (valable jusqu'au 7 janv. 2027) pour que la revue teste
+  l'inscription. Connexion du compte de revue vérifiée dans le simulateur sur les serveurs de
+  production (`flutter build ios --simulator --debug` avec les dart-defines `.ma`) : accueil,
+  affichage et relevé s'ouvrent. Constat : accepter une invitation copropriétaire ne rattache pas
+  le lot (aucune ligne `lot_proprietaire`) ; le compte de revue affiche donc 0 lot et un relevé
+  vide tant que le syndic de démo ne l'a pas rattaché depuis « Lots ». Le SUPER_ADMIN ne peut pas
+  agir dans la résidence de démo (tenant absent de son jeton). Codes et identifiants : uniquement
+  dans App Store Connect. Flutter n'est pas dans le PATH par défaut : `~/development/flutter/bin`.
+- **Version 1.0.0 (build 2) envoyée en revue le 9 déc. 2026** (accord du propriétaire) ; état
+  « En attente de vérification ». Publication **manuelle** après approbation : bouton « Publier
+  cette version » dans App Store Connect. Réglages faits pour l'envoi : coordonnées de revue = le
+  titulaire du compte développeur ; pas de compte de démo déclaré, les notes indiquent à la revue
+  de s'inscrire avec le code d'invitation de réserve (usage unique, valable jusqu'au 7 janv. 2027 :
+  en émettre un autre depuis le compte syndic de démo si la revue le demande) ; droits relatifs au
+  contenu = aucun contenu tiers ; **Chine continentale retirée** des territoires (174 restants)
+  parce qu'elle exige deux formulaires de conformité (évaluation de sécurité, contenu généré par
+  IA) non remplis. Reste au titulaire : déclaration DSA (UE), non bloquante pour l'envoi.
+- **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
+  résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
+  arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
+  Copies locales non versionnées : `apps/mobile/build/app-store-screenshots/`. Pour les refaire :
+  Supabase local + `npm run db:seed` + `npm run seed:auth`, API sur le port 3001,
+  `flutter build ios --simulator --debug`. Constat : en anglais, le message de Dari sur l'accueil
+  reste en français (capture d'accueil anglaise écartée).
+- **App Privacy publiée le 8 déc. 2026** (validée par le propriétaire) : 8 types de données — nom,
+  adresse e-mail, numéro de téléphone, autres informations financières, photos ou vidéos, autre
+  contenu utilisateur, identifiant de l'utilisateur, identifiant de l'appareil — tous « fonctionnalité
+  de l'app », liés à l'identité, aucun suivi. À mettre à jour si un SDK d'analyse ou de publicité est
+  ajouté.
 - À traiter avant soumission : statut de commerçant DSA (Union européenne) demandé par App Store
   Connect ; nouvelles questions de classification d'âge.
-- Le Mac n'a pas d'identifiants GitHub enregistrés : les commits locaux restent à pousser.
 
 ## Décisions prises pour la 1.0 (réversibles)
 
@@ -116,7 +155,7 @@ TEAM_ID=XXXXXXXXXX bash apps/mobile/tool/ios_release.sh upload 1   # archive + e
    d'effacement après une demande (`docs/LEGAL_QUESTIONS_BRIEF.md` §5.1). La page
    `/fr/suppression-compte` du site ne propose encore qu'un e-mail : y renvoyer vers l'app.
 6. Compte de démo pour la revue : aucun en production. Connexion SUPER_ADMIN sur `app.syndicup.ma`,
-   page `/import` → résidence « Démo — Résidence Al Amal » (90 jours au plus, à recréer avant
+   page `/fr/admin`, bouton « Créer une démo » → résidence « Démo — Résidence Al Amal » (90 jours au plus, à recréer avant
    expiration) + code d'invitation SYNDIC ; créer aussi un compte résident. Jamais un compte client réel.
 7. Captures 6,9 pouces (1320 × 2868) depuis le simulateur, connecté à la résidence de démo, en
    français et en arabe.
