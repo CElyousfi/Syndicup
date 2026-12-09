@@ -82,6 +82,15 @@ Tenir la section « État » à jour à chaque étape franchie.
   vide tant que le syndic de démo ne l'a pas rattaché depuis « Lots ». Le SUPER_ADMIN ne peut pas
   agir dans la résidence de démo (tenant absent de son jeton). Codes et identifiants : uniquement
   dans App Store Connect. Flutter n'est pas dans le PATH par défaut : `~/development/flutter/bin`.
+- **Version 1.0.0 (build 2) envoyée en revue le 9 déc. 2026** (accord du propriétaire) ; état
+  « En attente de vérification ». Publication **manuelle** après approbation : bouton « Publier
+  cette version » dans App Store Connect. Réglages faits pour l'envoi : coordonnées de revue = le
+  titulaire du compte développeur ; pas de compte de démo déclaré, les notes indiquent à la revue
+  de s'inscrire avec le code d'invitation de réserve (usage unique, valable jusqu'au 7 janv. 2027 :
+  en émettre un autre depuis le compte syndic de démo si la revue le demande) ; droits relatifs au
+  contenu = aucun contenu tiers ; **Chine continentale retirée** des territoires (174 restants)
+  parce qu'elle exige deux formulaires de conformité (évaluation de sécurité, contenu généré par
+  IA) non remplis. Reste au titulaire : déclaration DSA (UE), non bloquante pour l'envoi.
 - **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
   résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
   arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
