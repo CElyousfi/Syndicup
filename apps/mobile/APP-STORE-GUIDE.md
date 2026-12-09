@@ -69,6 +69,13 @@ Tenir la section « État » à jour à chaque étape franchie.
 - **App Store Connect, 8 déc. 2026 :** disponibilité mondiale (175 territoires) ; notes de revue
   enregistrées (sans compte de démo ni coordonnées de contact). Restent avant l'envoi en revue :
   compte de démo + coordonnées de contact de revue, déclaration DSA par le titulaire du compte.
+- **Résidence de démo créée en production le 8 déc. 2026** (« Démo — Résidence Al Amal », données
+  fictives, bouton « Créer une démo » de `/fr/admin`) ; elle est purgée le **8 mars 2027** : la
+  recréer avant cette date tant que l'app est en revue ou publiée. Le code d'invitation SYNDIC
+  expire le 7 janv. 2027. Restent : compte syndic de démo (depuis ce code), puis invitations
+  résident émises par ce syndic — une pour le compte de démo de la revue, une de réserve pour que
+  la revue teste l'inscription. Le SUPER_ADMIN ne peut pas agir dans la résidence de démo (tenant
+  absent de son jeton). Codes et identifiants : uniquement dans App Store Connect.
 - **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
   résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
   arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
@@ -133,7 +140,7 @@ TEAM_ID=XXXXXXXXXX bash apps/mobile/tool/ios_release.sh upload 1   # archive + e
    d'effacement après une demande (`docs/LEGAL_QUESTIONS_BRIEF.md` §5.1). La page
    `/fr/suppression-compte` du site ne propose encore qu'un e-mail : y renvoyer vers l'app.
 6. Compte de démo pour la revue : aucun en production. Connexion SUPER_ADMIN sur `app.syndicup.ma`,
-   page `/import` → résidence « Démo — Résidence Al Amal » (90 jours au plus, à recréer avant
+   page `/fr/admin`, bouton « Créer une démo » → résidence « Démo — Résidence Al Amal » (90 jours au plus, à recréer avant
    expiration) + code d'invitation SYNDIC ; créer aussi un compte résident. Jamais un compte client réel.
 7. Captures 6,9 pouces (1320 × 2868) depuis le simulateur, connecté à la résidence de démo, en
    français et en arabe.
