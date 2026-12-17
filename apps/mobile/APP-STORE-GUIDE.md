@@ -95,13 +95,16 @@ Tenir la section « État » à jour à chaque étape franchie.
   Needed » — la revue (iPad Air 11 pouces) n'a pas pu entrer avec le code d'invitation (« the
   invitation code does not exist ») et demande un identifiant et un mot de passe. Le code était
   pourtant valide et jamais ouvert côté serveur : faute de frappe ou échec d'appel, indiscernables
-  car l'écran d'invitation affiche tout échec de l'appel comme « code invalide » (à corriger dans
-  `invitation_screens.dart`, `_apercuProvider`). Correction : un compte copropriétaire de démo
+  car l'écran d'invitation affiche tout échec de l'appel comme « code invalide ». Correction : un compte copropriétaire de démo
   dédié à la revue, créé avec le code de réserve (désormais consommé), est déclaré dans
   « Informations de connexion » (connexion requise) ; les notes de revue demandent de toucher
   « J'ai déjà un compte » et ne citent plus de code. État : « En attente de vérification ».
   Leçon : toujours fournir à la revue un identifiant et un mot de passe, jamais un parcours
   d'inscription.
+  Publication passée en **automatique après approbation** le 17 déc. 2026 (demande du
+  propriétaire) : plus de bouton à presser, l'app sort dès la validation d'Apple. Correctif de
+  l'écran d'invitation ouvert séparément (branche `fix/mobile-invitation-erreur-reseau`), à
+  embarquer dans le prochain build — pas dans le build 2 en revue.
 - **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
   résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
   arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
