@@ -5,7 +5,7 @@ Tenir la section « État » à jour à chaque étape franchie.
 
 > Dépôt public : ne jamais y verser d'identifiant (compte de démo, mot de passe, clé `.p8`, jeton).
 
-## État (9 déc. 2026)
+## État (17 déc. 2026)
 
 - **L'app compile et démarre.** Build release sans signature réussi sur macOS 26.7.2 / Xcode 26.6 /
   Flutter 3.29.2 (workflow `ios-build`) : `ma.syndicup.app` 1.0.0 (1), SDK `iphoneos26.5`, 67 Mo.
@@ -91,6 +91,17 @@ Tenir la section « État » à jour à chaque étape franchie.
   contenu = aucun contenu tiers ; **Chine continentale retirée** des territoires (174 restants)
   parce qu'elle exige deux formulaires de conformité (évaluation de sécurité, contenu généré par
   IA) non remplis. Reste au titulaire : déclaration DSA (UE), non bloquante pour l'envoi.
+- **Refus du 16 déc. 2026, renvoi en revue le 17 déc. 2026.** Motif : règle 2.1 « Information
+  Needed » — la revue (iPad Air 11 pouces) n'a pas pu entrer avec le code d'invitation (« the
+  invitation code does not exist ») et demande un identifiant et un mot de passe. Le code était
+  pourtant valide et jamais ouvert côté serveur : faute de frappe ou échec d'appel, indiscernables
+  car l'écran d'invitation affiche tout échec de l'appel comme « code invalide » (à corriger dans
+  `invitation_screens.dart`, `_apercuProvider`). Correction : un compte copropriétaire de démo
+  dédié à la revue, créé avec le code de réserve (désormais consommé), est déclaré dans
+  « Informations de connexion » (connexion requise) ; les notes de revue demandent de toucher
+  « J'ai déjà un compte » et ne citent plus de code. État : « En attente de vérification ».
+  Leçon : toujours fournir à la revue un identifiant et un mot de passe, jamais un parcours
+  d'inscription.
 - **Captures téléversées le 8 déc. 2026** (6,9 pouces, 1320 × 2868, simulateur iPhone 16 Pro Max,
   résidence de démo du seed local « Résidence Al Amal », compte propriétaire) : 6 en français, 5 en
   arabe, 4 en anglais — accueil, tableau de bord, relevé, annonces (FR), transparence, assemblées.
@@ -272,8 +283,9 @@ SyndicUp is the companion app for co-owned residential buildings in Morocco whos
 building's manager: a volunteer co-owner or a professional firm) uses the SyndicUp platform.
 
 - Accounts are by invitation only. A syndic issues a QR code or a code to each resident; there is no
-  public sign-up. The demo account opens a demo residence with fictitious data. To test sign-up, use
-  the invitation code given in the review information.
+  public sign-up. HOW TO SIGN IN: on the welcome screen tap "I already have an account" (sign in) and
+  use the demo account given in the sign-in information. No invitation code is needed. The account is
+  a co-owner of a demo residence; all its data is fictitious.
 - Nothing is sold in the app. The syndic's organisation contracts with SyndicUp directly and is
   invoiced outside the app. Residents pay their building charges to their co-ownership by bank transfer
   outside the app; the app records the declaration and issues the receipt.
