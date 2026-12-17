@@ -98,7 +98,8 @@ Tenir la section « État » à jour à chaque étape franchie.
   car l'écran d'invitation affiche tout échec de l'appel comme « code invalide ». Correction : un compte copropriétaire de démo
   dédié à la revue, créé avec le code de réserve (désormais consommé), est déclaré dans
   « Informations de connexion » (connexion requise) ; les notes de revue demandent de toucher
-  « J'ai déjà un compte » et ne citent plus de code. État : « En attente de vérification ».
+  « Log in » et ne citent plus de code. Connexion de ce compte vérifiée le 17 déc. 2026 dans le
+  simulateur (build pointant sur la production) : l'accueil s'ouvre. État : « En attente de vérification ».
   Leçon : toujours fournir à la revue un identifiant et un mot de passe, jamais un parcours
   d'inscription.
   Publication passée en **automatique après approbation** le 17 déc. 2026 (demande du
@@ -286,8 +287,8 @@ SyndicUp is the companion app for co-owned residential buildings in Morocco whos
 building's manager: a volunteer co-owner or a professional firm) uses the SyndicUp platform.
 
 - Accounts are by invitation only. A syndic issues a QR code or a code to each resident; there is no
-  public sign-up. HOW TO SIGN IN: on the welcome screen tap "I already have an account" (sign in) and
-  use the demo account given in the sign-in information. No invitation code is needed. The account is
+  public sign-up. HOW TO SIGN IN: on the welcome screen tap "Log in" and use the demo
+  account given in the sign-in information. No invitation code is needed. The account is
   a co-owner of a demo residence; all its data is fictitious.
 - Nothing is sold in the app. The syndic's organisation contracts with SyndicUp directly and is
   invoiced outside the app. Residents pay their building charges to their co-ownership by bank transfer
