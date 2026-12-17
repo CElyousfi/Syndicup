@@ -198,8 +198,18 @@ class _InvitationScanScreenState extends State<InvitationScanScreen> {
 final _apercuProvider = FutureProvider.autoDispose.family<InviteApercu, String>((ref, code) async {
   final jeton = await ref.watch(invitationJetonProvider.future);
   final r = await ref.watch(apiClientProvider).get<InviteApercu>('/auth/invite/${Uri.encodeComponent(code)}', query: {'jeton': jeton}, parse: (j) => InviteApercu.fromJson(asMap(j)));
-  return r.dataOrNull ?? const InviteApercu(coproprieteNom: '', ville: '', roleCible: '', expireLe: '', statut: 'INVALIDE');
+  return apercuDepuisReponse(r);
 });
+
+/// Seul un 404 (code mal formé) vaut « code invalide ». Tout autre échec — réseau injoignable,
+/// limite de débit, erreur serveur — lève une [ApiException] : l'écran affiche alors l'erreur
+/// réelle avec « Réessayer », jamais « ce code n'existe pas » pour un code pourtant valide.
+@visibleForTesting
+InviteApercu apercuDepuisReponse(ApiResult<InviteApercu> r) => switch (r) {
+      ApiOk<InviteApercu>(:final data) => data,
+      ApiFail<InviteApercu>(:final status) when status == 404 => const InviteApercu(coproprieteNom: '', ville: '', roleCible: '', expireLe: '', statut: 'INVALIDE'),
+      ApiFail<InviteApercu>() => unwrap(r),
+    };
 
 /// A3 — contexte de l'invitation (copropriété, rôle, validité) puis acceptation (connecté) ou
 /// inscription en un geste (identité + e-mail + mot de passe).
