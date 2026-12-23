@@ -86,3 +86,46 @@ illustrations **éditoriales** (style collage mid-century, grain d'impression) a
   coupé ; repli sur l'illustration Lottie si les fichiers manquent. Web : `<video>` sans JavaScript,
   masquée par CSS (`.su-ambient-video`, `app/motion.css`) dans les mêmes cas ; le middleware laisse
   passer `videos/`.
+
+## Boucles vivantes (déc. 2026) — états vides, succès, affiches, pictogrammes
+
+39 visuels des deux apps ont leur **scène peinte animée**, dans le style du site vitrine (gouache,
+mêmes personnages, Dari) : 16 états vides (`empty-*`), 7 succès (`ok-*`), `offline`, 5 affiches du
+tableau de bord (`poster-*`) et 10 pictogrammes d'actions rapides (`quick-*`). Aucune fonctionnalité
+ne change : ce sont les mêmes noms, aux mêmes endroits ; seule l'image affichée est remplacée.
+L'accueil, l'onboarding et les images animées de Dari restent tels quels.
+
+- **Fichiers** (mêmes noms que les illustrations) :
+  - scènes et affiches : `<nom>.mp4` (H.264, 624×624, muette, 7,9 s) + `<nom>.jpg` (première image) ;
+    web : `<nom>.webm` (VP9) en plus ;
+  - pictogrammes : `<nom>.webp` (image animée 144×144, boucle infinie) + `<nom>.jpg`.
+  - mobile `apps/mobile/assets/videos/` (78 fichiers, ≈ 9,7 Mo) ; web `apps/web/public/videos/loops/`.
+- **Boucle sans couture** : chaque clip est joué à l'endroit puis à l'envers (aller-retour) : la
+  dernière image est la première, sans fondu ni saut.
+- **Ils ne sont pas dans le dépôt** : `scripts/illustrations/fetch-loops.mjs [mobile|web|all]` les
+  pose depuis une archive vérifiée par son empreinte SHA-256. Il tourne tout seul avant
+  `npm run dev|build` du web (`predev`/`prebuild`), dans la CI mobile et les builds iOS
+  (`.github/workflows`), et dans `apps/mobile/tool/ios_release.sh`.
+  **Build Android de release à la main : lancer le script avant `flutter build`** — sinon l'app se
+  construit sans erreur mais sort avec les illustrations d'avant.
+  À faire dès que possible : déposer ces fichiers dans le dépôt et retirer le script.
+- **Mobile** : `SuIllustration` rend la boucle dès que `assets/videos/<nom>.jpg` est dans le
+  manifeste (`SuIllustration.hasLoop`) — `SuVideoArt` (carré aux coins arrondis, rayon selon la
+  taille) pour les scènes, `SuLoopImage` (image animée, pas de lecteur vidéo par vignette) pour les
+  pictogrammes. `PosterArt` cale la scène carrée à l'extrémité de la carte (côté opposé au texte :
+  elle suit le sens de lecture, rien n'est miroité en arabe) et fond son bord dans la couleur de
+  l'affiche. Repli : l'illustration d'avant (fichier absent, erreur de lecture).
+- **Web** : `lib/su-loops.ts` (liste des noms) + `components/ui/loop-art.tsx` ; `Illustration` et
+  `PosterArt` rendent la boucle pour ces noms, et retombent sur l'illustration d'avant si l'affiche
+  `.jpg` ne charge pas.
+- **Mouvement** : mêmes règles que les vidéos d'accueil — image fixe seule si « Animations
+  réduites », préférence système, mode lite (appareil modeste, économiseur) ou `alive_v1` coupé.
+  Rien ne décode pour rien : sur le web la scène animée n'est montée que lorsqu'elle est à l'écran
+  et réellement affichée (une affiche rendue en bandeau mobile ET en fond bureau ne lit qu'une
+  vidéo) ; sur mobile la vidéo se met en pause quand son écran est recouvert par un autre
+  (`TickerMode`). Si la lecture échoue, la scène peinte reste, immobile.
+- **Fabrication** (Higgsfield, ≈ 2 crédits par scène) : deux scènes peintes côte à côte dans une
+  image 16:9, animées en UN clip de 4 s (caméra fixe, rien ne traverse la séparation), puis
+  recoupées en deux carrés et mises en aller-retour ; les 10 pictogrammes tiennent dans une demi-image.
+  Référence de style : la planche du site vitrine. Détail et identifiants : doc projet
+  `claude/app-animations-rive.md`.

@@ -5,7 +5,9 @@
   "description": "Web — Next.js 15 App Router. Back-office syndic + portail résident (FR/AR, RTL).",
   "type": "module",
   "scripts": {
+    "predev": "node ../../scripts/illustrations/fetch-loops.mjs web",
     "dev": "next dev --port 3000",
+    "prebuild": "node ../../scripts/illustrations/fetch-loops.mjs web",
     "build": "next build",
     "start": "next start -p ${PORT:-3000}",
     "lint": "eslint app components lib",

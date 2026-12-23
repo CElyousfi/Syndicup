@@ -46,6 +46,54 @@ void main() {
     expect(t.hasRunningAnimations, isFalse);
   });
 
+  group('boucle vivante (assets/videos/<nom>.*)', () {
+    const jpg = 'assets/videos/empty-lots.jpg';
+    const mp4 = 'assets/videos/empty-lots.mp4';
+
+    testWidgets('livrée : la scène animée prend la place de l\'illustration, à la taille demandée', (t) async {
+      SuIllustration.debugSetAssets(const {jpg, mp4, 'assets/illustrations/empty-lots.png', 'assets/illustrations/empty-lots.json'});
+      await t.pumpWidget(_app(const SuIllustration('empty-lots', size: 200, fallback: Text('repli')), reduce: true));
+      expect(find.byType(SuVideoArt), findsOneWidget);
+      expect(t.getSize(find.byType(SuVideoArt)), const Size(200, 200));
+      // Animations réduites : la première image seule, aucun lecteur, rien qui tourne.
+      expect(find.byType(VideoPlayer), findsNothing);
+      expect(t.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('non livrée : l\'illustration d\'avant, inchangée', (t) async {
+      SuIllustration.debugSetAssets(const {'assets/illustrations/empty-lots.png'});
+      await t.pumpWidget(_app(const SuIllustration('empty-lots', size: 200, fallback: Text('repli')), reduce: true));
+      expect(find.byType(SuVideoArt), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
+    });
+
+    testWidgets('sans taille imposée : un carré, le plus grand que la place permet', (t) async {
+      SuIllustration.debugSetAssets(const {jpg});
+      await t.pumpWidget(_app(const SizedBox(width: 300, height: 180, child: SuIllustration('empty-lots', fallback: Text('repli'))), reduce: true));
+      expect(t.getSize(find.byType(SuVideoArt)), const Size(180, 180));
+    });
+
+    testWidgets('pictogramme : image animée, jamais un lecteur vidéo par vignette', (t) async {
+      SuIllustration.debugSetAssets(const {'assets/videos/quick-ag.jpg', 'assets/videos/quick-ag.webp'});
+      await t.pumpWidget(_app(const SuIllustration('quick-ag', size: 48, fallback: Text('repli'))));
+      expect(find.byType(SuLoopImage), findsOneWidget);
+      expect(find.byType(SuVideoArt), findsNothing);
+      expect(find.byType(VideoPlayer), findsNothing);
+      expect(t.getSize(find.byType(SuLoopImage)), const Size(48, 48));
+    });
+
+    test('coins : serrés en petit, 28 au plus en grand', () {
+      expect(SuIllustration.loopRadius(48), 10);
+      expect(SuIllustration.loopRadius(150), closeTo(21, 1e-9));
+      expect(SuIllustration.loopRadius(300), 28);
+    });
+
+    test('nom vide (état vide sans illustration) : jamais une boucle', () {
+      SuIllustration.debugSetAssets(const {'assets/videos/.jpg'});
+      expect(SuIllustration.hasLoop(''), isFalse);
+    });
+  });
+
   testWidgets('vidéo absente : repli sur l\'illustration', (t) async {
     SuIllustration.debugSetAssets(const {});
     await t.pumpWidget(_app(const SuVideoArt('welcome-hero', size: 120, fallback: Text('repli'))));

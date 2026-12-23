@@ -78,6 +78,14 @@ NOM_VERSION="$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/
 DEFINES=(--dart-define=API_BASE_URL="$API_BASE_URL" --dart-define=WEB_BASE_URL="$WEB_BASE_URL" --dart-define=APP_VERSION="$NOM_VERSION")
 
 echo "== Dépendances"
+# Boucles vivantes (scènes animées) : posées dans assets/videos avant le build. Sans elles l'app
+# se construit quand même, mais avec les illustrations d'avant — d'où l'avertissement bien visible.
+if command -v node >/dev/null 2>&1; then
+  node ../../scripts/illustrations/fetch-loops.mjs mobile
+else
+  echo "ATTENTION — Node introuvable : boucles vivantes non posées (scripts/illustrations/fetch-loops.mjs)"
+fi
+[ -f assets/videos/ok-paiement.mp4 ] || echo "ATTENTION — boucles vivantes absentes : ce build sortira avec les illustrations d'avant"
 flutter pub get || fin "ECHEC — flutter pub get" 1
 
 if [ "$MODE" = "sim" ]; then
