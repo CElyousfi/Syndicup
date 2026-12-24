@@ -2,10 +2,14 @@
 //
 //   node scripts/illustrations/fetch-loops.mjs [mobile|web|all]      (défaut : all)
 //
-//   mobile → apps/mobile/assets/videos/<nom>.mp4 + .jpg  (pictogrammes : .webp + .jpg) — 78 fichiers, ≈ 9,7 Mo
-//   web    → apps/web/public/videos/loops/<nom>.webm + .mp4 + .jpg  (pictogrammes : .webp + .jpg) — 107 fichiers
+//   mobile → apps/mobile/assets/videos/<nom>.mp4 + .jpg  (pictogrammes : .webp + .jpg) — 117 fichiers, ≈ 16,6 Mo
+//   web    → apps/web/public/videos/loops/<nom>.webm + .mp4 + .jpg  (pictogrammes : .webp + .jpg) — 163 fichiers
 //
-// 39 visuels : 24 scènes (empty-*, ok-*, offline), 5 affiches (poster-*), 10 pictogrammes (quick-*).
+// 61 visuels :
+//   · 36 scènes (empty-*, ok-*, offline, auth-*, err-*), 5 affiches (poster-*), 10 pictogrammes (quick-*) ;
+//   · accueil et onboarding peints (welcome-hero-v2, ob-<n>-<nom>-v2) : ils PRENNENT LA PLACE des vidéos
+//     d'origine du dépôt quand ils sont posés (SuIllustration.painted côté mobile, SU_PAINTED côté web) ;
+//   · 5 images par défaut de la résidence, peintes (photo-<clé>.jpg, images fixes) : idem.
 //
 // Pourquoi au build : ces fichiers ont été produits hors du dépôt et n'ont pas pu y être déposés.
 // Ils tiennent dans UNE archive, vérifiée par son empreinte SHA-256. Sans eux rien ne casse : les
@@ -21,8 +25,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ARCHIVE = {
-  url: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KPt2Irzw1JtWTWVPuKFINSjv2H/1e4f0a9b-ea4e-4110-bdde-6662140154e9.tar",
-  sha256: "0e574cd5b5082e37506417a9f043b41a2740f599d3d63bf5d85c2442de9cd220",
+  url: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KPt2Irzw1JtWTWVPuKFINSjv2H/d0d0ffd1-8122-4cdb-9497-c174e374a207.tar",
+  sha256: "64a445a9c8e5b6f5f9eec5db3563822837fb689d161c257d22641562eff179ec",
 };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -39,8 +43,8 @@ const TARGETS = {
     ext: /\.(mp4|webm|jpg|webp)$/,
   },
 };
-// Seuls ces noms sont acceptés : jamais un fichier existant du dépôt (welcome-hero, ob-*) n'est écrasé.
-const NAME = /^(?:(?:empty|ok|poster|quick)-[a-z]+|offline)\.(?:mp4|webm|jpg|webp)$/;
+// Seuls ces noms sont acceptés : jamais un fichier existant du dépôt (welcome-hero.*, ob-<n>-<nom>.*) n'est écrasé.
+const NAME = /^(?:(?:empty|ok|poster|quick|auth|err|photo)-[a-z]+|offline|welcome-hero-v2|ob-[1-4]-[a-z]+-v2)\.(?:mp4|webm|jpg|webp)$/;
 
 async function download() {
   for (let attempt = 1; attempt <= 3; attempt += 1) {

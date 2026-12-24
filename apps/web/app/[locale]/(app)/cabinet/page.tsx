@@ -48,7 +48,7 @@ export default async function CabinetPage({ params, searchParams }: { params: Pr
   const href = (o: Onglet, q: Record<string, string | undefined> = {}) => { const u = new URLSearchParams({ onglet: o, ...(cabinet ? { cabinet: cabinet.id } : {}) }); for (const [k, v] of Object.entries(q)) if (v) u.set(k, v); return `${p("/cabinet")}?${u.toString()}`; };
   if (!cabinet) {
     // Échec de lecture ≠ « aucun cabinet » : on dit la vérité.
-    return <div className="page-root"><PageHeader title={t.titre} subtitle={t.subtitle} />{cabinetsRes.ok ? <EmptyState title={t.aucunCabinet} hint={t.aucunCabinetAide} /> : <LoadError error={failureOf(cabinetsRes)} locale={ctx.locale} />}</div>;
+    return <div className="page-root"><PageHeader title={t.titre} subtitle={t.subtitle} />{cabinetsRes.ok ? <EmptyState title={t.aucunCabinet} hint={t.aucunCabinetAide} illustration="empty-cabinet" /> : <LoadError error={failureOf(cabinetsRes)} locale={ctx.locale} />}</div>;
   }
   const admin = cabinet.monRole === "CABINET_ADMIN" || cabinet.monRole === "SUPER_ADMIN";
   const gestion = admin || cabinet.monRole === "CABINET_GESTIONNAIRE";
@@ -152,7 +152,7 @@ export default async function CabinetPage({ params, searchParams }: { params: Pr
       ) : null}
 
       {onglet === "alertes" ? (
-        alertesRes?.ok === false ? <LoadError error={failureOf(alertesRes)} locale={ctx.locale} /> : alertes.length === 0 ? <EmptyState title={t.aucuneAlerte} /> : (
+        alertesRes?.ok === false ? <LoadError error={failureOf(alertesRes)} locale={ctx.locale} /> : alertes.length === 0 ? <EmptyState title={t.aucuneAlerte} illustration="empty-notifications" /> : (
           <ul className="stagger-grid -mx-3">{alertes.map((a, i) => (
             <li key={`${a.code}-${a.copropriete_id}-${i}`} className="flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-2xl px-3 py-3 transition-colors hover:bg-wash">
               <IconCircle tone={a.niveau === "danger" ? "danger" : "warn"} size={44}><CAlert width={20} height={20} /></IconCircle>
@@ -167,7 +167,7 @@ export default async function CabinetPage({ params, searchParams }: { params: Pr
       {onglet === "agenda" && agendaRes ? (
         <div className="space-y-3">
           <p className="text-[13px] text-soft">{t.agendaAide} · {agendaRes.ok ? fill(t.jours, { n: 60 }) : ""}</p>
-          {!agendaRes.ok ? <LoadError error={failureOf(agendaRes)} locale={ctx.locale} /> : agendaRes.data.evenements.length === 0 ? <EmptyState title={t.aucunEvenement} /> : (
+          {!agendaRes.ok ? <LoadError error={failureOf(agendaRes)} locale={ctx.locale} /> : agendaRes.data.evenements.length === 0 ? <EmptyState title={t.aucunEvenement} illustration="empty-agenda" /> : (
             <ul className="stagger-grid -mx-3">{agendaRes.data.evenements.map((e) => (
               <li key={`${e.type}-${e.id}`} className="flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-2xl px-3 py-3 transition-colors hover:bg-wash">
                 <IconCircle tone={e.retard ? "danger" : e.type === "AG" ? "lilac" : "sand"} size={44}><CCalendar width={20} height={20} /></IconCircle>
@@ -215,7 +215,7 @@ export default async function CabinetPage({ params, searchParams }: { params: Pr
       ) : null}
 
       {onglet === "prestataires" ? (
-        prestaRes?.ok === false ? <LoadError error={failureOf(prestaRes)} locale={ctx.locale} /> : (prestaRes?.ok ? prestaRes.data : []).length === 0 ? <EmptyState title={t.aucunPrestataire} hint={t.prestatairesAide} action={gestion ? <PrestataireModeleModal dict={dict} locale={ctx.locale} cabinetId={cabinet.id} /> : undefined} /> : (
+        prestaRes?.ok === false ? <LoadError error={failureOf(prestaRes)} locale={ctx.locale} /> : (prestaRes?.ok ? prestaRes.data : []).length === 0 ? <EmptyState illustration="empty-personnel" title={t.aucunPrestataire} hint={t.prestatairesAide} action={gestion ? <PrestataireModeleModal dict={dict} locale={ctx.locale} cabinetId={cabinet.id} /> : undefined} /> : (
           <TableCard><Table>
             <THead><TH>{t.nom}</TH><TH>{t.specialite}</TH><TH>{t.telephone}</TH><TH>{t.email}</TH><TH align="end" /></THead>
             <LiveList as="tbody">{(prestaRes?.ok ? prestaRes.data : []).map((x) => (

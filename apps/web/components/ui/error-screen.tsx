@@ -65,14 +65,22 @@ export function ErrorScreen({
   return (
     <div className={fullScreen ? "flex min-h-screen items-center justify-center bg-surface px-4" : "page-root flex justify-center"}>
       <div className="w-full max-w-md animate-in-up py-12 text-center" role="alert">
+        {/* Erreur inattendue : Dari répare (boucle `err-erreur`) ; replis : l'illustration « offline », puis le pictogramme. */}
         <Illustration
-          name="offline"
+          name="err-erreur"
           size={170}
           className="mx-auto"
           fallback={
-            <IconCircle tone="sand" size={72}>
-              <CAlert width={32} height={32} />
-            </IconCircle>
+            <Illustration
+              name="offline"
+              size={170}
+              className="mx-auto"
+              fallback={
+                <IconCircle tone="sand" size={72}>
+                  <CAlert width={32} height={32} />
+                </IconCircle>
+              }
+            />
           }
         />
         <h1 className="mt-6 text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{t.b.title}</h1>

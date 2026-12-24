@@ -7,12 +7,20 @@
  * couture, carrée) ; pour les pictogrammes : .jpg + .webp (image animée, pas de lecteur vidéo).
  * Ils sont posés au build par scripts/illustrations/fetch-loops.mjs. Fichier absent : l'affiche
  * ne charge pas et le composant retombe sur l'illustration d'avant — jamais d'image cassée.
+ *
+ * Série peinte de l'accueil et des photos par défaut (`welcome-hero-v2`, `photo-<clé>.jpg`, mêmes
+ * fichiers posés au build) : `SU_PAINTED` dit si elle est en place — décidé au build par
+ * next.config.mjs (les fichiers sont posés avant `next dev|build`). Absente : vidéo et photos d'origine.
  */
+export const SU_PAINTED = process.env.NEXT_PUBLIC_SU_PAINTED === "1";
 const SCENES = [
   "empty-ag", "empty-annonces", "empty-appels", "empty-documents", "empty-incidents", "empty-lcd", "empty-litiges", "empty-lots",
   "empty-notifications", "empty-parkings", "empty-personnel", "empty-reservations", "empty-residences", "empty-search", "empty-taches",
   "empty-visites", "offline", "ok-general", "ok-incident", "ok-invitation", "ok-paiement", "ok-reservation", "ok-visiteur", "ok-vote",
   "poster-ag", "poster-annonce", "poster-onboarding", "poster-securite", "poster-transparence",
+  // Tour 2 (24 déc.) : accès et états de compte, erreurs, états vides qui n'avaient qu'un pictogramme.
+  "auth-invitation", "auth-login", "auth-suspendu", "auth-update", "auth-validation", "err-erreur", "err-interdit",
+  "empty-agenda", "empty-cabinet", "empty-invitations", "empty-occupants", "empty-resolutions",
 ] as const;
 
 const ICONS = [

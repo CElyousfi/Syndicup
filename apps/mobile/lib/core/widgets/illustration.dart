@@ -76,6 +76,10 @@ class SuIllustration extends StatelessWidget {
   /// Une boucle vivante a été livrée pour ce nom (son affiche suffit à le savoir).
   static bool hasLoop(String name) => name.isNotEmpty && _assets.contains(SuVideoArt.posterPath(name));
 
+  /// Version peinte (déc. 2026) d'une vidéo historique (`welcome-hero`, `ob-*`) : `<nom>-v2`
+  /// quand elle est livrée, sinon le nom d'origine — l'ancienne vidéo reste alors à l'écran.
+  static String painted(String name) => hasLoop('$name-v2') ? '$name-v2' : name;
+
   /// Rayon des coins d'une boucle selon sa taille : 28 en grand, plus serré en petit.
   static double loopRadius(double size) => (size * 0.14).clamp(10.0, 28.0);
 

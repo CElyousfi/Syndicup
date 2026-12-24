@@ -87,21 +87,43 @@ illustrations **éditoriales** (style collage mid-century, grain d'impression) a
   masquée par CSS (`.su-ambient-video`, `app/motion.css`) dans les mêmes cas ; le middleware laisse
   passer `videos/`.
 
-## Boucles vivantes (déc. 2026) — états vides, succès, affiches, pictogrammes
+## Boucles vivantes (déc. 2026) — tout ce que les deux apps montrent en image
 
-39 visuels des deux apps ont leur **scène peinte animée**, dans le style du site vitrine (gouache,
-mêmes personnages, Dari) : 16 états vides (`empty-*`), 7 succès (`ok-*`), `offline`, 5 affiches du
-tableau de bord (`poster-*`) et 10 pictogrammes d'actions rapides (`quick-*`). Aucune fonctionnalité
-ne change : ce sont les mêmes noms, aux mêmes endroits ; seule l'image affichée est remplacée.
-L'accueil, l'onboarding et les images animées de Dari restent tels quels.
+61 visuels des deux apps sont des **scènes peintes**, dans le style du site vitrine (gouache, mêmes
+personnages, Dari). Aucune fonctionnalité ne change : mêmes écrans, seule l'image est remplacée.
 
+| Famille | Noms | Où |
+|---|---|---|
+| États vides (21) | `empty-*` | listes vides ; + `empty-cabinet`, `-agenda`, `-invitations`, `-occupants`, `-resolutions` là où il n'y avait qu'un pictogramme |
+| Succès (7), hors ligne | `ok-*`, `offline` | écrans de confirmation, chargement en échec |
+| Accès (5) | `auth-login`, `-invitation`, `-suspendu`, `-validation`, `-update` | connexion mobile, invitation, compte suspendu / en validation / sans accès, mise à jour requise |
+| Erreurs (2) | `err-interdit`, `err-erreur` | section réservée (403), erreur inattendue |
+| Affiches (5) | `poster-*` | cartes-affiches du tableau de bord |
+| Pictogrammes (10) | `quick-*` | actions rapides (48 px) |
+| Accueil et onboarding (5) | `welcome-hero-v2`, `ob-<n>-<nom>-v2` | accueil mobile, panneau de connexion web, 4 pages d'onboarding |
+| Images par défaut de la résidence (5) | `photo-accueil`, `-entree`, `-cour`, `-salle`, `-piscine` | bandeaux de page, carte héro, espaces communs (tant que le syndic n'a pas mis ses photos) |
+
+Les images animées de Dari (mêmes fichiers que le site) restent telles quelles.
+
+- **Accueil et onboarding** : les vidéos d'origine (collage, gardées le 27/10) restent dans le dépôt
+  et servent de repli. Les scènes peintes prennent leur place **quand elles sont posées** :
+  mobile `SuIllustration.painted('welcome-hero')` → `welcome-hero-v2` si livré ; web `SU_PAINTED`
+  (`lib/su-loops.ts`, décidé au build par `next.config.mjs` selon la présence des fichiers).
+  Pour revenir aux vidéos d'origine : retirer ces noms de l'archive (ou ne pas lancer le script).
+- **Images par défaut de la résidence** : images FIXES peintes (l'app les anime déjà par dérive et
+  parallaxe) ; mobile `photoAffichee()` / `photoDefautAsset()` (`core/widgets/photos.dart`), web
+  `PHOTOS_DEFAUT` (`lib/photos.ts`). Les photos d'origine restent dans le dépôt, en repli.
 - **Fichiers** (mêmes noms que les illustrations) :
-  - scènes et affiches : `<nom>.mp4` (H.264, 624×624, muette, 7,9 s) + `<nom>.jpg` (première image) ;
-    web : `<nom>.webm` (VP9) en plus ;
-  - pictogrammes : `<nom>.webp` (image animée 144×144, boucle infinie) + `<nom>.jpg`.
-  - mobile `apps/mobile/assets/videos/` (78 fichiers, ≈ 9,7 Mo) ; web `apps/web/public/videos/loops/`.
+  - scènes et affiches : `<nom>.mp4` (H.264, 624×624 ; accueil et onboarding 720×720 ; muette,
+    7,9 s) + `<nom>.jpg` (première image) ; web : `<nom>.webm` (VP9) en plus ;
+  - pictogrammes : `<nom>.webp` (image animée 144×144, boucle infinie) + `<nom>.jpg` ;
+  - images de la résidence : `photo-<clé>.jpg`.
+  - mobile `apps/mobile/assets/videos/` (117 fichiers, ≈ 16,6 Mo ajoutés à l'app) ; web
+    `apps/web/public/videos/loops/` (163 fichiers).
 - **Boucle sans couture** : chaque clip est joué à l'endroit puis à l'envers (aller-retour) : la
-  dernière image est la première, sans fondu ni saut.
+  dernière image est la première, sans fondu ni saut. D'où la règle d'écriture des mouvements :
+  des gestes sur place (balancer, respirer, flotter), jamais un déplacement (un personnage qui
+  marche reculerait au retour).
 - **Ils ne sont pas dans le dépôt** : `scripts/illustrations/fetch-loops.mjs [mobile|web|all]` les
   pose depuis une archive vérifiée par son empreinte SHA-256. Il tourne tout seul avant
   `npm run dev|build` du web (`predev`/`prebuild`), dans la CI mobile et les builds iOS

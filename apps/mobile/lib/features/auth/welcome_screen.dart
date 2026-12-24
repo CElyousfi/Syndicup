@@ -83,8 +83,8 @@ class HeroImageCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         // Travelling arrière à l'ouverture (comme le visuel du web).
         child: SuMotion.reduced(context)
-            ? Image.asset(asset, fit: BoxFit.cover)
-            : Image.asset(asset, fit: BoxFit.cover).animate().scaleXY(begin: 1.1, end: 1, duration: 1600.ms, curve: SuMotion.easeOut),
+            ? Image.asset(photoAffichee(asset), fit: BoxFit.cover)
+            : Image.asset(photoAffichee(asset), fit: BoxFit.cover).animate().scaleXY(begin: 1.1, end: 1, duration: 1600.ms, curve: SuMotion.easeOut),
       );
 }
 
@@ -106,9 +106,9 @@ class WelcomeScreen extends StatelessWidget {
         // d'écraser l'illustration pour tout faire tenir.
         child: LayoutBuilder(builder: (context, page) {
           final compact = page.maxHeight < 620;
-          // La vidéo d'accueil reste (décision Charaf du 27/10) ; la scène A01 du set n'est que
-          // le repli quand la vidéo ne peut pas jouer.
-          Widget video(double art) => SuVideoArt('welcome-hero', size: art, radius: 32, fallback: SuIllustration('welcome-hero', size: art, fallback: PhotoSphere(asset: 'assets/images/residence-hero.jpg', size: art * 0.87)));
+          // Vidéo d'accueil : la scène peinte (déc. 2026, `welcome-hero-v2`) quand elle est livrée,
+          // sinon la vidéo d'origine ; la scène A01 du set n'est que le repli si rien ne peut jouer.
+          Widget video(double art) => SuVideoArt(SuIllustration.painted('welcome-hero'), size: art, radius: 32, fallback: SuIllustration('welcome-hero', size: art, fallback: PhotoSphere(asset: 'assets/images/residence-hero.jpg', size: art * 0.87)));
           final column = Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(

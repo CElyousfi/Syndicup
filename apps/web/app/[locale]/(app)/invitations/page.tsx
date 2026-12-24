@@ -81,6 +81,7 @@ export default async function InvitationsPage({
         <EmptyState
           title={inv.aucune}
           hint={inv.aucuneAide}
+          illustration="empty-invitations"
           action={<CreerInvitationModal dict={dict} locale={ctx.locale} lots={lots.map((l) => ({ id: l.id, numero: l.numero }))} />}
           icon={
             <IconCircle tone="sand" size={64}>

@@ -6,6 +6,7 @@ import '../auth/app_state.dart';
 import '../theme/motion.dart';
 import '../theme/tokens.dart';
 import 'ambient.dart';
+import 'illustration.dart';
 
 /// Photos de la résidence (M20) — emplacements personnalisables par le syndic, image du produit
 /// par défaut sinon. Mêmes clés que le web (`lib/photos.ts`) :
@@ -21,7 +22,19 @@ const photosDefaut = <String, String>{
   'piscine': 'assets/images/espace-piscine.jpg',
 };
 
-String photoDefautAsset(String cle) => photosDefaut[cle] ?? photosDefaut['entree']!;
+/// Image par défaut → sa version PEINTE (déc. 2026, même sujet, même cadrage, dans le style des
+/// boucles vivantes) quand elle est livrée : `assets/videos/photo-<clé>.jpg`, posée avec les
+/// boucles (scripts/illustrations/fetch-loops.mjs). Sinon la photo d'origine.
+String photoAffichee(String asset) {
+  for (final e in photosDefaut.entries) {
+    if (e.value != asset) continue;
+    final peinte = 'assets/videos/photo-${e.key}.jpg';
+    return SuIllustration.hasAsset(peinte) ? peinte : asset;
+  }
+  return asset;
+}
+
+String photoDefautAsset(String cle) => photoAffichee(photosDefaut[cle] ?? photosDefaut['entree']!);
 
 /// Emplacement par défaut d'un espace commun, déduit des mots-clés du nom/type (comme le web).
 String espacePhotoCle(String nom, String type) {

@@ -125,7 +125,7 @@ export default async function MembresPage({
         <EmptyState
           title={m.aucun}
           hint={tous.length === 0 ? m.aucunAide : undefined}
-          illustration={tous.length > 0 ? "empty-search" : undefined}
+          illustration={tous.length > 0 ? "empty-search" : "empty-invitations"}
           icon={
             <IconCircle tone="sage" size={64}>
               <CUsers width={30} height={30} />

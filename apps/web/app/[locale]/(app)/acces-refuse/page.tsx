@@ -31,6 +31,7 @@ export default async function AccesRefusePage({
     <div className="page-root">
       <EmptyState
         className="mx-auto max-w-lg py-16"
+        illustration="err-interdit"
         icon={
           <IconCircle tone="sand" size={72}>
             <CShield width={32} height={32} />

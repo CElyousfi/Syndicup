@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import { getDict, isLocale, type Locale } from "../../../../lib/i18n";
+import { PHOTOS_DEFAUT } from "../../../../lib/photos";
 import { Field, Input } from "../../../../components/ui/field";
 import { Button, ButtonLink } from "../../../../components/ui/button";
 import { QrScannerButton } from "../../../../components/auth/qr-scanner";
@@ -25,7 +26,7 @@ export default async function InvitationEntreePage({
     <div>
       <div className="relative mb-7 h-36 overflow-hidden rounded-[28px] bg-tile">
         <Image
-          src="/images/residence-entrance.jpg"
+          src={PHOTOS_DEFAUT.entree}
           alt=""
           fill
           sizes="384px"

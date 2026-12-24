@@ -39,14 +39,22 @@ export function LoadError({
     if (variant === "inline") return null;
     return (
       <div role="status" className={`flex flex-col items-center px-6 py-12 text-center ${className}`}>
-        <SuArt
-          id="D04"
+        {/* Section réservée : boucle `err-interdit` ; replis : planche D04 du set, puis le pictogramme. */}
+        <Illustration
+          name="err-interdit"
           size={140}
           className="mb-5"
           fallback={
-            <IconCircle tone="sand" size={64} className="mb-5">
-              <CShield width={28} height={28} />
-            </IconCircle>
+            <SuArt
+              id="D04"
+              size={140}
+              className="mb-5"
+              fallback={
+                <IconCircle tone="sand" size={64} className="mb-5">
+                  <CShield width={28} height={28} />
+                </IconCircle>
+              }
+            />
           }
         />
         <h3 className="text-[19px] font-bold tracking-tight text-ink">{e.forbidden.title}</h3>

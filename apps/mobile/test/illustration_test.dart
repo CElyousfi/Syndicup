@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:syndicup/core/feel/feel.dart';
 import 'package:syndicup/core/widgets/illustration.dart';
+import 'package:syndicup/core/widgets/photos.dart';
 import 'package:syndicup/core/widgets/video_art.dart';
 import 'package:video_player/video_player.dart';
 
@@ -86,6 +87,35 @@ void main() {
       expect(SuIllustration.loopRadius(48), 10);
       expect(SuIllustration.loopRadius(150), closeTo(21, 1e-9));
       expect(SuIllustration.loopRadius(300), 28);
+    });
+
+    testWidgets('scène sans ancienne illustration (auth-login) : le repli tant qu\'elle n\'est pas livrée', (t) async {
+      SuIllustration.debugSetAssets(const {});
+      await t.pumpWidget(_app(const SuIllustration('auth-login', size: 170, fallback: Text('repli')), reduce: true));
+      expect(find.text('repli'), findsOneWidget);
+      SuIllustration.debugSetAssets(const {'assets/videos/auth-login.jpg', 'assets/videos/auth-login.mp4'});
+      await t.pumpWidget(_app(const SuIllustration('auth-login', key: ValueKey('livree'), size: 170, fallback: Text('repli')), reduce: true));
+      expect(find.byType(SuVideoArt), findsOneWidget);
+      expect(t.getSize(find.byType(SuVideoArt)), const Size(170, 170));
+    });
+
+    test('accueil et onboarding : la version peinte (-v2) quand elle est livrée, sinon la vidéo d\'origine', () {
+      SuIllustration.debugSetAssets(const {'assets/videos/welcome-hero.jpg', 'assets/videos/welcome-hero.mp4'});
+      expect(SuIllustration.painted('welcome-hero'), 'welcome-hero');
+      SuIllustration.debugSetAssets(const {'assets/videos/welcome-hero.jpg', 'assets/videos/welcome-hero-v2.jpg', 'assets/videos/welcome-hero-v2.mp4'});
+      expect(SuIllustration.painted('welcome-hero'), 'welcome-hero-v2');
+      expect(SuIllustration.painted('ob-2-charges'), 'ob-2-charges');
+    });
+
+    test('photos par défaut : la version peinte quand elle est livrée, sinon la photo d\'origine', () {
+      SuIllustration.debugSetAssets(const {});
+      expect(photoDefautAsset('accueil'), 'assets/images/residence-hero.jpg');
+      expect(photoDefautAsset('inconnue'), 'assets/images/residence-entrance.jpg');
+      SuIllustration.debugSetAssets(const {'assets/videos/photo-accueil.jpg', 'assets/videos/photo-entree.jpg'});
+      expect(photoDefautAsset('accueil'), 'assets/videos/photo-accueil.jpg');
+      expect(photoDefautAsset('inconnue'), 'assets/videos/photo-entree.jpg');
+      expect(photoDefautAsset('piscine'), 'assets/images/espace-piscine.jpg');
+      expect(photoAffichee('assets/images/logo.png'), 'assets/images/logo.png');
     });
 
     test('nom vide (état vide sans illustration) : jamais une boucle', () {
