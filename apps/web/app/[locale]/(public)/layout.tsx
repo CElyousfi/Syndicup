@@ -5,7 +5,6 @@ import { LocaleSwitch } from "../../../components/locale-switch";
 import { RevealText } from "../../../components/ui/reveal-text";
 import { IconShield } from "../../../components/ui/icons";
 import { getDict, isLocale, type Locale } from "../../../lib/i18n";
-import { SU_PAINTED } from "../../../lib/su-loops";
 
 export default async function PublicLayout({
   children,
@@ -17,7 +16,6 @@ export default async function PublicLayout({
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "fr";
   const dict = getDict(locale);
-  const hero = SU_PAINTED ? "/videos/loops/welcome-hero-v2" : "/videos/welcome-hero";
 
   return (
     <div className="flex min-h-screen bg-surface">
@@ -42,15 +40,15 @@ export default async function PublicLayout({
           ≈ 400 Ko, sans JavaScript : décision D5 respectée), même visuel que l'accueil mobile. La
           première image s'affiche d'emblée ; la vidéo est masquée (image fixe) si le mouvement est
           réduit, l'appareil modeste ou alive_v1 coupé (app/motion.css, .su-ambient-video).
-          Scène peinte (déc. 2026, `welcome-hero-v2`) quand elle a été posée au build (SU_PAINTED) ;
-          sinon la vidéo d'origine, gardée dans le dépôt. */}
+          Gardée telle quelle (décision Charaf du 27/10, confirmée le 24/12 après essai d'une
+          scène peinte : l'illustration d'origine remplit mieux le panneau). */}
       <aside className="relative m-3 hidden w-[44%] flex-col overflow-hidden rounded-[28px] bg-tile lg:flex">
         <div className="hero-zoom flex flex-1 items-center justify-center px-10 pt-10">
           <div className="relative aspect-square w-full max-w-[460px] overflow-hidden rounded-[28px]">
-            <Image src={`${hero}.jpg`} alt="" fill priority sizes="40vw" className="object-cover" />
+            <Image src="/videos/welcome-hero.jpg" alt="" fill priority sizes="40vw" className="object-cover" />
             <video
               className="su-ambient-video absolute inset-0 size-full object-cover"
-              poster={`${hero}.jpg`}
+              poster="/videos/welcome-hero.jpg"
               autoPlay
               muted
               loop
@@ -59,8 +57,8 @@ export default async function PublicLayout({
               aria-hidden
             >
               {/* WebM (VP9) d'abord, plus léger ; MP4 (H.264) pour Safari et les navigateurs sans VP9. */}
-              <source src={`${hero}.webm`} type="video/webm" />
-              <source src={`${hero}.mp4`} type="video/mp4" />
+              <source src="/videos/welcome-hero.webm" type="video/webm" />
+              <source src="/videos/welcome-hero.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

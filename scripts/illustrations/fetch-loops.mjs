@@ -2,14 +2,14 @@
 //
 //   node scripts/illustrations/fetch-loops.mjs [mobile|web|all]      (défaut : all)
 //
-//   mobile → apps/mobile/assets/videos/<nom>.mp4 + .jpg  (pictogrammes : .webp + .jpg) — 117 fichiers, ≈ 16,6 Mo
-//   web    → apps/web/public/videos/loops/<nom>.webm + .mp4 + .jpg  (pictogrammes : .webp + .jpg) — 163 fichiers
+//   mobile → apps/mobile/assets/videos/<nom>.mp4 + .jpg  (pictogrammes : .webp + .jpg) — 113 fichiers, ≈ 15,8 Mo
+//   web    → apps/web/public/videos/loops/<nom>.webm + .mp4 + .jpg  (pictogrammes : .webp + .jpg) — 157 fichiers
 //
-// 61 visuels :
-//   · 36 scènes (empty-*, ok-*, offline, auth-*, err-*), 5 affiches (poster-*), 10 pictogrammes (quick-*) ;
-//   · accueil et onboarding peints (welcome-hero-v2, ob-<n>-<nom>-v2) : ils PRENNENT LA PLACE des vidéos
-//     d'origine du dépôt quand ils sont posés (SuIllustration.painted côté mobile, SU_PAINTED côté web) ;
-//   · 5 images par défaut de la résidence, peintes (photo-<clé>.jpg, images fixes) : idem.
+// 59 visuels :
+//   · 35 scènes (empty-*, ok-*, offline, auth-*, err-*), 5 affiches (poster-*), 10 pictogrammes (quick-*) ;
+//   · onboarding peint (ob-<n>-<nom>-v2) : il PREND LA PLACE des vidéos d'origine du dépôt quand il est
+//     posé (SuIllustration.painted côté mobile) ;
+//   · 5 images par défaut de la résidence, peintes (photo-<clé>.jpg, images fixes) : idem (SU_PAINTED côté web).
 //
 // Pourquoi au build : ces fichiers ont été produits hors du dépôt et n'ont pas pu y être déposés.
 // Ils tiennent dans UNE archive, vérifiée par son empreinte SHA-256. Sans eux rien ne casse : les
@@ -44,7 +44,9 @@ const TARGETS = {
   },
 };
 // Seuls ces noms sont acceptés : jamais un fichier existant du dépôt (welcome-hero.*, ob-<n>-<nom>.*) n'est écrasé.
-const NAME = /^(?:(?:empty|ok|poster|quick|auth|err|photo)-[a-z]+|offline|welcome-hero-v2|ob-[1-4]-[a-z]+-v2)\.(?:mp4|webm|jpg|webp)$/;
+// L'archive contient aussi `welcome-hero-v2` et `auth-login` : non posés — la connexion et l'accueil
+// gardent leur art d'origine (décision du 24/12).
+const NAME = /^(?!auth-login\.)(?:(?:empty|ok|poster|quick|auth|err|photo)-[a-z]+|offline|ob-[1-4]-[a-z]+-v2)\.(?:mp4|webm|jpg|webp)$/;
 
 async function download() {
   for (let attempt = 1; attempt <= 3; attempt += 1) {

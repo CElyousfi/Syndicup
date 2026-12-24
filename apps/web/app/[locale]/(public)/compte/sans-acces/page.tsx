@@ -4,6 +4,7 @@ import { Button, ButtonLink } from "../../../../../components/ui/button";
 import { IconCircle, CKey } from "../../../../../components/ui/color-icons";
 import { Illustration } from "../../../../../components/ui/illustration";
 
+import { SU_SCENE_PUBLIC } from "../../../../../lib/su-loops";
 /** Session valide mais aucun rôle : il manque une invitation acceptée. */
 export default async function SansAccesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -14,6 +15,7 @@ export default async function SansAccesPage({ params }: { params: Promise<{ loca
       <Illustration
         name="auth-invitation"
         size={150}
+        sceneSize={SU_SCENE_PUBLIC}
         className="mx-auto"
         fallback={
           <IconCircle tone="sand" size={72} className="mx-auto">

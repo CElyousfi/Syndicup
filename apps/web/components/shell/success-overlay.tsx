@@ -7,6 +7,7 @@ import { SUCCESS_EVENT, type SuccessInput } from "../../lib/success";
 import { Illustration } from "../ui/illustration";
 import { EASE_IN, EASE_OUT } from "../../lib/motion";
 import { MomentContent, sommetMoment, type SignatureLabels } from "./signature-overlay";
+import { SU_SCENE_PAGE } from "../../lib/su-loops";
 
 /** Écran de succès plein écran (Wise) — écoute `celebrate()` (lib/success.ts). */
 export function SuccessOverlay({ doneLabel, labels, locale }: { doneLabel: string; labels: SignatureLabels; locale: string }) {
@@ -61,7 +62,7 @@ export function SuccessOverlay({ doneLabel, labels, locale }: { doneLabel: strin
                 moment={moment === "payment" ? { kind: "payment", amount: item.amount ?? "" } : { kind: moment }}
               />
             ) : (
-              <Illustration name={item.illustration ?? "ok-general"} size={220} fallback={<SuccessBurst />} />
+              <Illustration name={item.illustration ?? "ok-general"} size={220} sceneSize={SU_SCENE_PAGE} fallback={<SuccessBurst />} />
             )}
           </m.div>
           <m.h2

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Illustration } from "./illustration";
+import { SU_SCENE_PAGE, SU_SCENE_SECTION, suLoopHas } from "../../lib/su-loops";
 
 /**
  * État vide (Wise) — à plat sur la toile, illustration 2D au-dessus d'un titre gras et d'une
@@ -13,6 +14,7 @@ export function EmptyState({
   action,
   icon,
   illustration,
+  size = "page",
   className = "",
 }: {
   title: ReactNode;
@@ -20,13 +22,23 @@ export function EmptyState({
   action?: ReactNode;
   icon?: ReactNode;
   illustration?: string;
+  /**
+   * Place de la scène peinte : `page` (défaut) quand l'état vide EST le contenu de la page ou de
+   * l'onglet ; `section` quand il remplace une liste dans une carte ou sous un titre de section,
+   * à côté d'autres contenus.
+   */
+  size?: "page" | "section";
   className?: string;
 }) {
   const motif = icon ?? <MotifResidence />;
   return (
     <div className={`flex flex-col items-center px-6 py-12 text-center ${className}`}>
-      <div className="mb-5 animate-zoom-in">
-        {illustration ? <Illustration name={illustration} size={150} fallback={motif} /> : motif}
+      <div className={`animate-zoom-in ${illustration && suLoopHas(illustration) ? "mb-6" : "mb-5"}`}>
+        {illustration ? (
+          <Illustration name={illustration} size={150} sceneSize={size === "section" ? SU_SCENE_SECTION : SU_SCENE_PAGE} fallback={motif} />
+        ) : (
+          motif
+        )}
       </div>
       <h3 className="text-[19px] font-bold tracking-tight text-ink">{title}</h3>
       {hint ? <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-soft">{hint}</p> : null}

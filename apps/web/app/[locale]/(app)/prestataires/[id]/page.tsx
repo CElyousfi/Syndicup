@@ -134,7 +134,7 @@ export default async function PrestataireDetailPage({
 
       {ongletActif === "interventions" ? (
         x.interventions.length === 0 ? (
-          <EmptyState title={d.aucuneIntervention} illustration="empty-incidents" />
+          <EmptyState size="section" title={d.aucuneIntervention} illustration="empty-incidents" />
         ) : (
           <TableCard>
             <Table>
@@ -165,7 +165,7 @@ export default async function PrestataireDetailPage({
 
       {ongletActif === "depenses" && x.depenses ? (
         x.depenses.recentes.length === 0 ? (
-          <EmptyState title={d.aucune} illustration="empty-documents" />
+          <EmptyState size="section" title={d.aucune} illustration="empty-documents" />
         ) : (
           <TableCard>
             <Table>
@@ -194,7 +194,7 @@ export default async function PrestataireDetailPage({
 
       {ongletActif === "evaluations" ? (
         x.evaluations.length === 0 ? (
-          <EmptyState title={d.aucuneEvaluation} illustration="empty-taches" />
+          <EmptyState size="section" title={d.aucuneEvaluation} illustration="empty-taches" />
         ) : (
           <div className="divide-y divide-wash-strong">
             {x.evaluations.map((e) => (

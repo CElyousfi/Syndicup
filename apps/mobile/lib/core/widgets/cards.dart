@@ -327,11 +327,15 @@ class PosterArt extends StatelessWidget {
   /// Fond uni de chaque affiche (prolonge l'image hors du visuel).
   static Color background(String name) => name == 'poster-annonce' || name == 'poster-onboarding' ? const Color(0xFF111111) : const Color(0xFF1E7551);
 
-  /// Affiche vivante (déc. 2026) : la scène peinte animée, carrée, à l'extrémité de la carte ;
-  /// un fondu étroit efface son bord dans la couleur de l'affiche du côté du texte — aucune arête
-  /// visible, et rien à miroiter en arabe (l'extrémité suit le sens de lecture).
+  /// Affiche vivante (déc. 2026) : la scène peinte animée, carrée, à l'extrémité de la carte,
+  /// montrée en entier. Elle se fond dans la couleur de l'affiche du côté du texte par un dégradé
+  /// doux — long sur le vert (le fond peint y est plus sombre que l'aplat de la carte : un fondu
+  /// court laissait une bande), plus court sur l'encre (les fonds se confondent déjà, et le sujet y
+  /// est plus près du bord). Mêmes courbes que le web (`.su-poster-scene`, app/motion.css). Rien à
+  /// miroiter en arabe : l'extrémité suit le sens de lecture.
   Widget _loop(BuildContext context) {
     final bg = PosterArt.background(name);
+    final ink = name == 'poster-annonce' || name == 'poster-onboarding';
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -340,22 +344,30 @@ class PosterArt extends StatelessWidget {
         child: LayoutBuilder(builder: (context, box) {
           final side = box.maxHeight.isFinite ? box.maxHeight : box.maxWidth * 0.55;
           if (!side.isFinite || side <= 0) return const SizedBox.shrink();
+          final fade = side * (ink ? 0.38 : 0.60);
           return ClipRect(
             // Hauteur donnée à la pile : elle ne dépend jamais d'une contrainte non bornée.
             child: SizedBox(
               height: side,
               child: Stack(children: [
                 PositionedDirectional(end: 0, top: 0, width: side, height: side, child: SuVideoArt(name, size: side, radius: 0, stillOnError: true, fallback: const SizedBox.shrink())),
-                // La scène est déjà peinte sur la couleur de l'affiche : un fondu étroit, au bord
-                // de départ du carré, suffit à effacer la jointure sans voiler le sujet.
+                // Voile de la couleur de l'affiche, du bord de départ du carré vers le sujet
+                // (+1 px au départ : aucune ligne entre le carré et l'aplat).
                 PositionedDirectional(
-                  end: side * 0.72,
+                  end: side - fade,
                   top: 0,
-                  width: side * 0.28 + 1,
+                  width: fade + 1,
                   height: side,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(begin: AlignmentDirectional.centerStart, end: AlignmentDirectional.centerEnd, colors: [bg, bg.withValues(alpha: 0)], stops: const [0.08, 1]),
+                      gradient: LinearGradient(
+                        begin: AlignmentDirectional.centerStart,
+                        end: AlignmentDirectional.centerEnd,
+                        colors: ink
+                            ? [bg, bg.withValues(alpha: 0.8), bg.withValues(alpha: 0.3), bg.withValues(alpha: 0)]
+                            : [bg, bg.withValues(alpha: 0.86), bg.withValues(alpha: 0.45), bg.withValues(alpha: 0)],
+                        stops: ink ? const [0.0, 0.21, 0.58, 1.0] : const [0.0, 0.217, 0.55, 1.0],
+                      ),
                     ),
                   ),
                 ),

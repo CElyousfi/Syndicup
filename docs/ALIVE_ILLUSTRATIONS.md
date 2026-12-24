@@ -89,37 +89,42 @@ illustrations **éditoriales** (style collage mid-century, grain d'impression) a
 
 ## Boucles vivantes (déc. 2026) — tout ce que les deux apps montrent en image
 
-61 visuels des deux apps sont des **scènes peintes**, dans le style du site vitrine (gouache, mêmes
+59 visuels des deux apps sont des **scènes peintes**, dans le style du site vitrine (gouache, mêmes
 personnages, Dari). Aucune fonctionnalité ne change : mêmes écrans, seule l'image est remplacée.
+
+**La connexion et l'accueil gardent leur art d'origine** (décision Charaf du 24/12, après essai
+d'une scène peinte en production : l'illustration d'origine remplit mieux le panneau) : vidéo
+`welcome-hero` (panneau de connexion web, accueil mobile) et planche A01 (connexion mobile).
+L'archive contient encore `welcome-hero-v2` et `auth-login` ; le script ne les pose plus.
 
 | Famille | Noms | Où |
 |---|---|---|
 | États vides (21) | `empty-*` | listes vides ; + `empty-cabinet`, `-agenda`, `-invitations`, `-occupants`, `-resolutions` là où il n'y avait qu'un pictogramme |
 | Succès (7), hors ligne | `ok-*`, `offline` | écrans de confirmation, chargement en échec |
-| Accès (5) | `auth-login`, `-invitation`, `-suspendu`, `-validation`, `-update` | connexion mobile, invitation, compte suspendu / en validation / sans accès, mise à jour requise |
+| Accès (4) | `auth-invitation`, `-suspendu`, `-validation`, `-update` | invitation, compte suspendu / en validation / sans accès, mise à jour requise |
 | Erreurs (2) | `err-interdit`, `err-erreur` | section réservée (403), erreur inattendue |
 | Affiches (5) | `poster-*` | cartes-affiches du tableau de bord |
 | Pictogrammes (10) | `quick-*` | actions rapides (48 px) |
-| Accueil et onboarding (5) | `welcome-hero-v2`, `ob-<n>-<nom>-v2` | accueil mobile, panneau de connexion web, 4 pages d'onboarding |
+| Onboarding (4) | `ob-<n>-<nom>-v2` | les 4 pages d'onboarding (mobile) |
 | Images par défaut de la résidence (5) | `photo-accueil`, `-entree`, `-cour`, `-salle`, `-piscine` | bandeaux de page, carte héro, espaces communs (tant que le syndic n'a pas mis ses photos) |
 
 Les images animées de Dari (mêmes fichiers que le site) restent telles quelles.
 
-- **Accueil et onboarding** : les vidéos d'origine (collage, gardées le 27/10) restent dans le dépôt
-  et servent de repli. Les scènes peintes prennent leur place **quand elles sont posées** :
-  mobile `SuIllustration.painted('welcome-hero')` → `welcome-hero-v2` si livré ; web `SU_PAINTED`
-  (`lib/su-loops.ts`, décidé au build par `next.config.mjs` selon la présence des fichiers).
-  Pour revenir aux vidéos d'origine : retirer ces noms de l'archive (ou ne pas lancer le script).
+- **Onboarding** : les vidéos d'origine (collage, gardées le 27/10) restent dans le dépôt et
+  servent de repli. Les scènes peintes prennent leur place **quand elles sont posées** : mobile
+  `SuIllustration.painted('ob-1-residence')` → `ob-1-residence-v2` si livré. Pour revenir aux
+  vidéos d'origine : retirer `ob-…-v2` du filtre `NAME` de `fetch-loops.mjs` (comme l'accueil).
 - **Images par défaut de la résidence** : images FIXES peintes (l'app les anime déjà par dérive et
   parallaxe) ; mobile `photoAffichee()` / `photoDefautAsset()` (`core/widgets/photos.dart`), web
-  `PHOTOS_DEFAUT` (`lib/photos.ts`). Les photos d'origine restent dans le dépôt, en repli.
+  `PHOTOS_DEFAUT` (`lib/photos.ts`, `SU_PAINTED` décidé au build par `next.config.mjs` selon la
+  présence des fichiers). Les photos d'origine restent dans le dépôt, en repli.
 - **Fichiers** (mêmes noms que les illustrations) :
   - scènes et affiches : `<nom>.mp4` (H.264, 624×624 ; accueil et onboarding 720×720 ; muette,
     7,9 s) + `<nom>.jpg` (première image) ; web : `<nom>.webm` (VP9) en plus ;
   - pictogrammes : `<nom>.webp` (image animée 144×144, boucle infinie) + `<nom>.jpg` ;
   - images de la résidence : `photo-<clé>.jpg`.
-  - mobile `apps/mobile/assets/videos/` (117 fichiers, ≈ 16,6 Mo ajoutés à l'app) ; web
-    `apps/web/public/videos/loops/` (163 fichiers).
+  - mobile `apps/mobile/assets/videos/` (113 fichiers, ≈ 15,8 Mo ajoutés à l'app) ; web
+    `apps/web/public/videos/loops/` (157 fichiers).
 - **Boucle sans couture** : chaque clip est joué à l'endroit puis à l'envers (aller-retour) : la
   dernière image est la première, sans fondu ni saut. D'où la règle d'écriture des mouvements :
   des gestes sur place (balancer, respirer, flotter), jamais un déplacement (un personnage qui
@@ -135,11 +140,33 @@ Les images animées de Dari (mêmes fichiers que le site) restent telles quelles
   manifeste (`SuIllustration.hasLoop`) — `SuVideoArt` (carré aux coins arrondis, rayon selon la
   taille) pour les scènes, `SuLoopImage` (image animée, pas de lecteur vidéo par vignette) pour les
   pictogrammes. `PosterArt` cale la scène carrée à l'extrémité de la carte (côté opposé au texte :
-  elle suit le sens de lecture, rien n'est miroité en arabe) et fond son bord dans la couleur de
-  l'affiche. Repli : l'illustration d'avant (fichier absent, erreur de lecture).
+  elle suit le sens de lecture, rien n'est miroité en arabe) et la fond dans la couleur de
+  l'affiche (voir « Place et taille »). Repli : l'illustration d'avant (fichier absent, erreur de
+  lecture).
 - **Web** : `lib/su-loops.ts` (liste des noms) + `components/ui/loop-art.tsx` ; `Illustration` et
   `PosterArt` rendent la boucle pour ces noms, et retombent sur l'illustration d'avant si l'affiche
   `.jpg` ne charge pas.
+- **Place et taille** (revue du 24/12, sur l'app en production) — une scène peinte est une image
+  pleine, pas un pictogramme détouré : à la taille de l'illustration d'avant (150 px) elle fait
+  « vignette » et la page paraît vide autour. Elle a donc sa propre taille (`sceneSize`, le repli
+  garde la sienne) :
+
+  | Où | Web (`lib/su-loops.ts`) | Mobile |
+  |---|---|---|
+  | L'état vide / le résultat EST la page (liste vide, accès refusé, 404, succès plein écran) | `SU_SCENE_PAGE` 280 | 200 (états vides), jusqu'à 300 (succès) |
+  | Dans une carte, sous un titre de section, colonne étroite, erreur de chargement | `SU_SCENE_SECTION` 200 — `<EmptyState size="section">` | — |
+  | Écrans d'accès (colonne de 400 px) et erreur de page | `SU_SCENE_PUBLIC` 220 | 200 (`sceneSize`) |
+  | Dans une modale | `SU_SCENE_MODAL` 168 | — |
+  | Actions rapides | 48 | 48 |
+
+  Sur le web la scène ne dépasse jamais 72 % de la largeur de l'écran (téléphone).
+  **Affiches** : la scène est montrée en entier (pas de parallaxe : son agrandissement rognait le
+  bas et le bord) et se fond dans l'affiche par un dégradé de transparence — long sur le vert
+  (60 % du carré : le fond peint est plus sombre que l'aplat de la carte, un fondu court laissait
+  une bande verticale), plus court sur l'encre (38 % : les fonds se confondent déjà, et le sujet
+  est plus près du bord). Web : `.su-poster-scene` (`app/motion.css`) ; mobile : `PosterArt._loop`.
+  **404** : toute adresse inconnue sous `/<langue>/…` rend la 404 de l'app
+  (`app/[locale]/[...rest]/page.tsx` → `not-found.tsx`), plus la page nue du framework.
 - **Mouvement** : mêmes règles que les vidéos d'accueil — image fixe seule si « Animations
   réduites », préférence système, mode lite (appareil modeste, économiseur) ou `alive_v1` coupé.
   Rien ne décode pour rien : sur le web la scène animée n'est montée que lorsqu'elle est à l'écran

@@ -3,6 +3,7 @@ import { IconCircle, CAlert } from "../../../../../components/ui/color-icons";
 import { EtatCompte } from "../../../../../components/etat-compte";
 import { Illustration } from "../../../../../components/ui/illustration";
 
+import { SU_SCENE_PUBLIC } from "../../../../../lib/su-loops";
 export default async function SuspenduPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : "fr";
@@ -13,6 +14,7 @@ export default async function SuspenduPage({ params }: { params: Promise<{ local
         <Illustration
           name="auth-suspendu"
           size={160}
+          sceneSize={SU_SCENE_PUBLIC}
           fallback={
             <IconCircle tone="danger" size={72}>
               <CAlert width={32} height={32} />

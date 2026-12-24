@@ -21,16 +21,23 @@ import { LoopArt } from "./loop-art";
  * Boucle vivante (déc. 2026, lib/su-loops.ts) : quand ce nom a sa scène peinte animée, elle
  * prend la place de l'illustration (carré aux coins arrondis) ; si ses fichiers manquent, tout
  * ce qui précède reste le repli.
+ *
+ * `sceneSize` : taille de la scène peinte quand elle doit être plus grande que l'illustration
+ * d'avant — c'est une image pleine, pas un pictogramme détouré : à la taille d'une vignette elle
+ * fait « timbre-poste ». Le repli garde `size`. Jamais plus large que l'écran d'un téléphone.
  */
 export function Illustration({
   name,
   size = 160,
+  sceneSize,
   fallback,
   className = "",
   idle = true,
 }: {
   name: string;
   size?: number;
+  /** Taille de la scène peinte (boucle vivante) ; par défaut `size`. */
+  sceneSize?: number;
   fallback?: ReactNode;
   className?: string;
   /** Respiration après l'intro (désactivée pour les pictogrammes en grille). */
@@ -44,10 +51,11 @@ export function Illustration({
   const art = suArtFor(name);
   const phase = useLottieArt(box, art || loop ? "" : name, { idle: idle && !name.startsWith("quick-") });
   if (loop) {
+    const s = sceneSize ?? size;
     return (
       <span
         className={`relative inline-flex shrink-0 overflow-hidden ${className}`}
-        style={{ width: size, height: size, borderRadius: suLoopRadius(size) }}
+        style={{ width: s, height: s, maxWidth: "72vw", maxHeight: "72vw", borderRadius: suLoopRadius(s) }}
       >
         <LoopArt name={name} onMissing={() => setLoopMissing(true)} />
       </span>

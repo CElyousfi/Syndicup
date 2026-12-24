@@ -13,9 +13,13 @@ import { LoopArt } from "./loop-art";
  * Le conteneur porte la taille et la position (className) ; il doit être positionné.
  *
  * Affiche vivante (déc. 2026, lib/su-loops.ts) : la scène peinte animée, carrée, calée à
- * l'extrémité sur toute la hauteur ; un fondu étroit, au bord de départ du carré, efface la
- * jointure avec la couleur de l'affiche (la scène est peinte sur cette couleur). Rien à miroiter
- * en arabe : l'extrémité suit le sens de lecture, seul le dégradé se retourne.
+ * l'extrémité sur toute la hauteur et montrée EN ENTIER — pas de parallaxe ici : son agrandissement
+ * rognait le bas et le bord de la scène, qui vit déjà par elle-même. La scène se fond dans la
+ * couleur de l'affiche par un dégradé de transparence côté texte (`.su-poster-scene`,
+ * app/motion.css) : aucune arête, aucune bande plus sombre à la jointure. Long sur le vert (le
+ * fond peint y est plus sombre que l'aplat de la carte), plus court sur l'encre (les fonds se
+ * confondent déjà, et le sujet y est plus près du bord). Rien à miroiter en arabe : l'extrémité
+ * suit le sens de lecture, le dégradé aussi.
  */
 export function PosterArt({ name, className = "", ratio = false }: { name: string; className?: string; ratio?: boolean }) {
   const [ok, setOk] = useState(false);
@@ -27,15 +31,16 @@ export function PosterArt({ name, className = "", ratio = false }: { name: strin
   const phase = useLottieArt(box, art || loop ? "" : name, { fit: "cover-end" });
   if (loop) {
     // Fond de l'affiche : encre pour l'annonce et la bienvenue, vert de marque pour les autres.
-    const tone = name === "poster-annonce" || name === "poster-onboarding" ? "var(--color-ink)" : "var(--color-brand)";
+    const ink = name === "poster-annonce" || name === "poster-onboarding";
+    const tone = ink ? "var(--color-ink)" : "var(--color-brand)";
     return (
-      <span aria-hidden className={`overflow-hidden ${ratio ? "aspect-[8/5]" : ""} ${className}`} style={{ backgroundColor: tone }}>
-        <span className="absolute inset-y-0 end-0 aspect-square h-full overflow-hidden">
+      <span
+        aria-hidden
+        className={`overflow-hidden ${ratio ? "aspect-[8/5]" : ""} ${className.replace(/\bsu-parallax\b/, "")}`}
+        style={{ backgroundColor: tone }}
+      >
+        <span data-tone={ink ? "ink" : "brand"} className="su-poster-scene absolute inset-y-0 end-0 aspect-square h-full overflow-hidden">
           <LoopArt name={name} onMissing={() => setLoopMissing(true)} />
-          <span
-            className="absolute inset-y-0 start-0 w-[28%] rtl:-scale-x-100"
-            style={{ backgroundImage: `linear-gradient(to right, ${tone} 8%, transparent)` }}
-          />
         </span>
       </span>
     );

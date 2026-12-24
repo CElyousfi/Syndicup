@@ -106,9 +106,9 @@ class WelcomeScreen extends StatelessWidget {
         // d'écraser l'illustration pour tout faire tenir.
         child: LayoutBuilder(builder: (context, page) {
           final compact = page.maxHeight < 620;
-          // Vidéo d'accueil : la scène peinte (déc. 2026, `welcome-hero-v2`) quand elle est livrée,
-          // sinon la vidéo d'origine ; la scène A01 du set n'est que le repli si rien ne peut jouer.
-          Widget video(double art) => SuVideoArt(SuIllustration.painted('welcome-hero'), size: art, radius: 32, fallback: SuIllustration('welcome-hero', size: art, fallback: PhotoSphere(asset: 'assets/images/residence-hero.jpg', size: art * 0.87)));
+          // La vidéo d'accueil reste (décision Charaf du 27/10, confirmée le 24/12) ; la scène A01
+          // du set n'est que le repli quand la vidéo ne peut pas jouer.
+          Widget video(double art) => SuVideoArt('welcome-hero', size: art, radius: 32, fallback: SuIllustration('welcome-hero', size: art, fallback: PhotoSphere(asset: 'assets/images/residence-hero.jpg', size: art * 0.87)));
           final column = Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(

@@ -26,10 +26,15 @@ import 'video_art.dart';
 /// la scène reste, immobile). Mêmes règles de mouvement que [SuVideoArt] : image fixe si
 /// l'ambiance est coupée.
 class SuIllustration extends StatelessWidget {
-  const SuIllustration(this.name, {super.key, required this.fallback, this.size, this.fit = BoxFit.contain, this.idle = true});
+  const SuIllustration(this.name, {super.key, required this.fallback, this.size, this.sceneSize, this.fit = BoxFit.contain, this.idle = true});
   final String name;
   final Widget fallback;
   final double? size;
+
+  /// Taille de la scène peinte (boucle vivante) quand elle doit être plus grande que
+  /// l'illustration ou le pictogramme d'avant : c'est une image pleine, pas un motif détouré —
+  /// trop petite, elle fait « vignette ». Par défaut [size] ; le repli garde toujours [size].
+  final double? sceneSize;
   final BoxFit fit;
 
   /// Respiration après l'intro (jamais pour les pictogrammes `quick-*`, alignés en grille).
@@ -76,8 +81,9 @@ class SuIllustration extends StatelessWidget {
   /// Une boucle vivante a été livrée pour ce nom (son affiche suffit à le savoir).
   static bool hasLoop(String name) => name.isNotEmpty && _assets.contains(SuVideoArt.posterPath(name));
 
-  /// Version peinte (déc. 2026) d'une vidéo historique (`welcome-hero`, `ob-*`) : `<nom>-v2`
-  /// quand elle est livrée, sinon le nom d'origine — l'ancienne vidéo reste alors à l'écran.
+  /// Version peinte (déc. 2026) d'une vidéo d'onboarding (`ob-*`) : `<nom>-v2` quand elle est
+  /// livrée, sinon le nom d'origine — l'ancienne vidéo reste alors à l'écran. L'accueil
+  /// (`welcome-hero`) n'y passe pas : il garde sa vidéo d'origine.
   static String painted(String name) => hasLoop('$name-v2') ? '$name-v2' : name;
 
   /// Rayon des coins d'une boucle selon sa taille : 28 en grand, plus serré en petit.
@@ -90,7 +96,7 @@ class SuIllustration extends StatelessWidget {
   Widget build(BuildContext context) {
     if (hasLoop(name)) {
       final still = _still();
-      final s = size;
+      final s = sceneSize ?? size;
       // Petit format livré en image animée : pas de lecteur vidéo par vignette.
       if (s != null && _assets.contains(SuLoopImage.animatedPath(name))) return SuLoopImage(name, size: s, radius: loopRadius(s), fallback: still);
       if (s != null) return SuVideoArt(name, size: s, radius: loopRadius(s), fallback: still, stillOnError: true);

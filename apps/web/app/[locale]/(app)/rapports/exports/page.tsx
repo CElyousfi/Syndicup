@@ -65,7 +65,7 @@ export default async function ExportsPage({ params }: { params: Promise<{ locale
       ) : null}
       <div className="mt-10">
         <SectionHeader title={r.journal} subtitle={r.journalAide} className="mb-3" />
-        {!journal.ok ? <Banner variant="warn">{r.chargementImpossible}</Banner> : journal.data.length === 0 ? <EmptyState title={r.journalVide} illustration="empty-documents" /> : (
+        {!journal.ok ? <Banner variant="warn">{r.chargementImpossible}</Banner> : journal.data.length === 0 ? <EmptyState size="section" title={r.journalVide} illustration="empty-documents" /> : (
           <TableCard>
             <Table>
               <THead><TH>{r.quand}</TH><TH>{r.qui}</TH><TH>{r.quoi}</TH><TH>{r.format}</TH><TH align="end">{r.nbLignesCol}</TH></THead>

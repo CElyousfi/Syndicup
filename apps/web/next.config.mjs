@@ -3,10 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Boucles vivantes : posées dans public/videos/loops par scripts/illustrations/fetch-loops.mjs
-// (predev / prebuild), donc AVANT ce fichier. La série peinte de l'accueil et des photos par
-// défaut remplace des fichiers du dépôt : on ne bascule dessus que si elle est bien là.
+// (predev / prebuild), donc AVANT ce fichier. Les images par défaut de la résidence, peintes,
+// remplacent des fichiers du dépôt : on ne bascule dessus que si elles sont bien là.
 const loopsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "public", "videos", "loops");
-const suPainted = ["welcome-hero-v2.jpg", "welcome-hero-v2.mp4", "photo-accueil.jpg", "photo-entree.jpg", "photo-cour.jpg", "photo-salle.jpg", "photo-piscine.jpg"].every((f) =>
+const suPainted = ["photo-accueil.jpg", "photo-entree.jpg", "photo-cour.jpg", "photo-salle.jpg", "photo-piscine.jpg"].every((f) =>
   existsSync(path.join(loopsDir, f))
 );
 

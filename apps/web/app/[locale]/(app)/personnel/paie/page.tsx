@@ -55,7 +55,7 @@ export default async function PaieMoisPage({ params, searchParams }: { params: P
       </div>
       <Card>
         <SectionHeader title={pe.fichesPaie} />
-        {x.fiches.length === 0 ? <EmptyState title={pe.aucuneFichePaie} illustration="empty-personnel" /> : (
+        {x.fiches.length === 0 ? <EmptyState size="section" title={pe.aucuneFichePaie} illustration="empty-personnel" /> : (
           <div className="mt-4"><Table>
             <THead><TH>{pe.titre}</TH><TH align="end">{pe.brut}</TH><TH align="end">{pe.net}</TH><TH align="end">{pe.coutEmployeur}</TH><TH>{dict.incidents.statut}</TH><TH></TH></THead>
             <LiveList as="tbody">

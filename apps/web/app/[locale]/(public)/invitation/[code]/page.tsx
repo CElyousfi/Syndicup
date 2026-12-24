@@ -10,6 +10,7 @@ import { ButtonLink } from "../../../../../components/ui/button";
 import { Badge } from "../../../../../components/ui/badge";
 import { IconCircle, CHandshake, CKey } from "../../../../../components/ui/color-icons";
 import { Illustration } from "../../../../../components/ui/illustration";
+import { SU_SCENE_PUBLIC } from "../../../../../lib/su-loops";
 
 /**
  * Cible des QR codes et des codes saisis. L'invité voit immédiatement QUI l'invite
@@ -54,6 +55,7 @@ export default async function InvitationCodePage({
         <Illustration
           name={apercu.statut === "ACCEPTEE" ? "auth-invitation" : "auth-suspendu"}
           size={150}
+          sceneSize={SU_SCENE_PUBLIC}
           className="mx-auto"
           fallback={
             <IconCircle tone={apercu.statut === "ACCEPTEE" ? "sage" : "sand"} size={72} className="mx-auto">
@@ -82,6 +84,7 @@ export default async function InvitationCodePage({
       <Illustration
         name="auth-invitation"
         size={150}
+        sceneSize={SU_SCENE_PUBLIC}
         className="mx-auto"
         fallback={
           <IconCircle tone="sand" size={72} className="mx-auto">
