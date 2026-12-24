@@ -666,6 +666,21 @@ dialog.su-modal[data-dragging] { transition: none; }
   to { translate: 0 12px; }
 }
 
+/* ── Affiche vivante (components/ui/poster-art.tsx) : la scène peinte, carrée à l'extrémité de la
+   carte, se fond dans la couleur de l'affiche côté texte. Masque de transparence (et non voile de
+   couleur) : le fond de la carte, son halo compris, se voit à travers — aucune jointure.
+   Vert : dégradé long (le fond peint est plus sombre que l'aplat). Encre : plus court. ── */
+.su-poster-scene {
+  --su-poster-dir: to right;
+  --su-poster-fade: transparent 0%, rgb(0 0 0 / 0.14) 13%, rgb(0 0 0 / 0.55) 33%, #000 60%;
+  -webkit-mask-image: linear-gradient(var(--su-poster-dir), var(--su-poster-fade));
+  mask-image: linear-gradient(var(--su-poster-dir), var(--su-poster-fade));
+}
+.su-poster-scene[data-tone="ink"] {
+  --su-poster-fade: transparent 0%, rgb(0 0 0 / 0.2) 8%, rgb(0 0 0 / 0.7) 22%, #000 38%;
+}
+[dir="rtl"] .su-poster-scene { --su-poster-dir: to left; }
+
 /* ── Dérive très lente d'un halo lime sur les cartes-affiches (≈ 20 s, presque imperceptible).
    Pseudo-élément surdimensionné déplacé par transform : composité, aucun repeint par image. ── */
 .alive-drift::after {

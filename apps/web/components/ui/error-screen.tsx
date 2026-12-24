@@ -15,6 +15,7 @@ import { Illustration } from "./illustration";
 import { ReferenceChip } from "./error-parts";
 import { errorsUi } from "../../lib/i18n/errors-ui";
 import type { Locale } from "../../lib/i18n/core";
+import { SU_SCENE_PUBLIC } from "../../lib/su-loops";
 
 /** Textes importés pièce par pièce : jamais le dictionnaire complet dans le bundle client. */
 function textes(locale: Locale) {
@@ -69,11 +70,13 @@ export function ErrorScreen({
         <Illustration
           name="err-erreur"
           size={170}
+          sceneSize={SU_SCENE_PUBLIC}
           className="mx-auto"
           fallback={
             <Illustration
               name="offline"
               size={170}
+              sceneSize={SU_SCENE_PUBLIC}
               className="mx-auto"
               fallback={
                 <IconCircle tone="sand" size={72}>

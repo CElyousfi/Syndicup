@@ -83,28 +83,38 @@ void main() {
       expect(t.getSize(find.byType(SuLoopImage)), const Size(48, 48));
     });
 
+    testWidgets('sceneSize : la scène peinte en grand, le repli à sa taille d\'origine', (t) async {
+      SuIllustration.debugSetAssets(const {'assets/videos/auth-validation.jpg', 'assets/videos/auth-validation.mp4'});
+      await t.pumpWidget(_app(const SuIllustration('auth-validation', size: 160, sceneSize: 200, fallback: Text('repli')), reduce: true));
+      expect(t.getSize(find.byType(SuVideoArt)), const Size(200, 200));
+      SuIllustration.debugSetAssets(const {});
+      await t.pumpWidget(_app(const SuIllustration('auth-validation', key: ValueKey('repli'), size: 160, sceneSize: 200, fallback: SizedBox(width: 88, height: 88, child: Text('repli'))), reduce: true));
+      expect(find.byType(SuVideoArt), findsNothing);
+      expect(find.text('repli'), findsOneWidget);
+    });
+
     test('coins : serrés en petit, 28 au plus en grand', () {
       expect(SuIllustration.loopRadius(48), 10);
       expect(SuIllustration.loopRadius(150), closeTo(21, 1e-9));
       expect(SuIllustration.loopRadius(300), 28);
     });
 
-    testWidgets('scène sans ancienne illustration (auth-login) : le repli tant qu\'elle n\'est pas livrée', (t) async {
+    testWidgets('scène sans ancienne illustration (auth-invitation) : le repli tant qu\'elle n\'est pas livrée', (t) async {
       SuIllustration.debugSetAssets(const {});
-      await t.pumpWidget(_app(const SuIllustration('auth-login', size: 170, fallback: Text('repli')), reduce: true));
+      await t.pumpWidget(_app(const SuIllustration('auth-invitation', size: 170, fallback: Text('repli')), reduce: true));
       expect(find.text('repli'), findsOneWidget);
-      SuIllustration.debugSetAssets(const {'assets/videos/auth-login.jpg', 'assets/videos/auth-login.mp4'});
-      await t.pumpWidget(_app(const SuIllustration('auth-login', key: ValueKey('livree'), size: 170, fallback: Text('repli')), reduce: true));
+      SuIllustration.debugSetAssets(const {'assets/videos/auth-invitation.jpg', 'assets/videos/auth-invitation.mp4'});
+      await t.pumpWidget(_app(const SuIllustration('auth-invitation', key: ValueKey('livree'), size: 170, fallback: Text('repli')), reduce: true));
       expect(find.byType(SuVideoArt), findsOneWidget);
       expect(t.getSize(find.byType(SuVideoArt)), const Size(170, 170));
     });
 
-    test('accueil et onboarding : la version peinte (-v2) quand elle est livrée, sinon la vidéo d\'origine', () {
-      SuIllustration.debugSetAssets(const {'assets/videos/welcome-hero.jpg', 'assets/videos/welcome-hero.mp4'});
-      expect(SuIllustration.painted('welcome-hero'), 'welcome-hero');
-      SuIllustration.debugSetAssets(const {'assets/videos/welcome-hero.jpg', 'assets/videos/welcome-hero-v2.jpg', 'assets/videos/welcome-hero-v2.mp4'});
-      expect(SuIllustration.painted('welcome-hero'), 'welcome-hero-v2');
+    test('onboarding : la version peinte (-v2) quand elle est livrée, sinon la vidéo d\'origine', () {
+      SuIllustration.debugSetAssets(const {'assets/videos/ob-2-charges.jpg', 'assets/videos/ob-2-charges.mp4'});
       expect(SuIllustration.painted('ob-2-charges'), 'ob-2-charges');
+      SuIllustration.debugSetAssets(const {'assets/videos/ob-2-charges.jpg', 'assets/videos/ob-2-charges-v2.jpg', 'assets/videos/ob-2-charges-v2.mp4'});
+      expect(SuIllustration.painted('ob-2-charges'), 'ob-2-charges-v2');
+      expect(SuIllustration.painted('ob-1-residence'), 'ob-1-residence');
     });
 
     test('photos par défaut : la version peinte quand elle est livrée, sinon la photo d\'origine', () {

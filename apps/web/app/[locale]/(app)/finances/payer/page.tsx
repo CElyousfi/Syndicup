@@ -91,7 +91,7 @@ export default async function PayerPage({ params }: { params: Promise<{ locale: 
         <div className="min-w-0 space-y-4 lg:col-span-2">
           <Card>
             <SectionHeader title={j.virement} subtitle={j.virementAide} />
-            {!comptesRes.ok && comptesRes.error.status !== 403 ? <LoadError error={comptesRes.error} locale={ctx.locale} variant="inline" className="mt-4" /> : comptes.length === 0 ? <EmptyState className="py-8" title={j.aucunCompte} hint={dict.formulaires.vides.payerAucunCompteAide} illustration="empty-appels" /> : (
+            {!comptesRes.ok && comptesRes.error.status !== 403 ? <LoadError error={comptesRes.error} locale={ctx.locale} variant="inline" className="mt-4" /> : comptes.length === 0 ? <EmptyState size="section" className="py-8" title={j.aucunCompte} hint={dict.formulaires.vides.payerAucunCompteAide} illustration="empty-appels" /> : (
               <ul className="mt-4 space-y-2">
                 {comptes.map((c) => (
                   <li key={c.index} className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-surface px-4 py-3.5">
@@ -116,7 +116,7 @@ export default async function PayerPage({ params }: { params: Promise<{ locale: 
           <section>
             <SectionHeader title={j.mesDeclarations} className="mb-2" />
             {mes.erreur ? <LoadError error={mes.erreur} locale={ctx.locale} variant="inline" className="mt-3" /> : mes.rows.length === 0 ? (
-              <EmptyState
+              <EmptyState size="section"
                 className="py-8"
                 title={j.aucuneDeclaration}
                 hint={dict.formulaires.vides.payerAucuneDeclarationAide}

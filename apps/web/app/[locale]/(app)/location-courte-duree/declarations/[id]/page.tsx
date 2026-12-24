@@ -196,7 +196,7 @@ export default async function DeclarationLcdPage({
           <div>
             <SectionHeader title={l.sejours} className="mb-3" />
             {sejours.length === 0 ? (
-              <EmptyState
+              <EmptyState size="section"
                 title={l.aucunSejour}
                 hint={d.statut === "VALIDEE" ? l.aucunSejourAide : undefined}
                 illustration="empty-lcd"

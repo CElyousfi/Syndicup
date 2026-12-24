@@ -270,7 +270,7 @@ export async function DashboardSyndic({
           {finErreur ? (
             <LoadError error={finErreur} locale={locale} className="mt-2" />
           ) : barres.length === 0 ? (
-            <EmptyState
+            <EmptyState size="section"
               title={dict.finances.aucunAppel}
               hint={dict.finances.aucunAppelAide}
               illustration="empty-appels"

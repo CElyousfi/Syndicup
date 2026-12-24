@@ -21,6 +21,7 @@ import { ligneAppelVariant } from "../../lib/status";
 import { enregistrerPaiement } from "../../app/[locale]/(app)/finances/actions";
 import { IconCoins } from "../ui/icons";
 import { Amount } from "../ui/amount";
+import { SU_SCENE_MODAL } from "../../lib/su-loops";
 
 interface LigneOption {
   id: string;
@@ -160,7 +161,7 @@ function PaiementBody({
         {resultat ? (
           <div className="space-y-5">
             <div className="flex flex-col items-center text-center">
-              <Illustration name="ok-paiement" size={120} fallback={<PaiementOk />} />
+              <Illustration name="ok-paiement" size={120} sceneSize={SU_SCENE_MODAL} fallback={<PaiementOk />} />
               <p className="mt-3 text-[20px] font-bold tracking-tight text-ink">{f.paiementEnregistre}</p>
               {resultat.quittanceId ? (
                 <p className="mt-1 max-w-sm text-[14px] leading-relaxed text-soft">{f.quittanceGeneree}</p>

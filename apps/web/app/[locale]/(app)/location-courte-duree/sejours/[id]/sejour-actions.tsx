@@ -92,7 +92,7 @@ export function PiecesJointesCard({
     <Card>
       <SectionHeader title={l.piecesJointes} subtitle={l.piecesJointesAide} />
       {pieces.length === 0 ? (
-        <EmptyState className="py-6" title={l.aucunePiece} illustration="empty-documents" />
+        <EmptyState size="section" className="py-6" title={l.aucunePiece} illustration="empty-documents" />
       ) : (
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {pieces.map((pj) => (

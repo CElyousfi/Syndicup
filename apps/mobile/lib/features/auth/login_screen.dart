@@ -119,10 +119,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return PublicScaffold(
       showBack: true,
       children: [
-        // L'accueil de la personne qui revient : Dari tend la clé devant la porte (boucle vivante
-        // `auth-login`) ; repli : Amina devant la résidence (set, A01). Rien sur un écran court,
-        // pour garder le formulaire visible avec le clavier.
-        if (tall) Padding(padding: const EdgeInsets.only(bottom: 20), child: Center(child: SuIllustration('auth-login', size: 170, fallback: SuArtImage(SuArt.a01, height: 170)))),
+        // Amina devant la résidence (set d'illustrations, A01) : l'accueil de la personne qui
+        // revient ; rien sur un écran court pour garder le formulaire visible avec le clavier.
+        // (Gardée le 24/12 : l'art d'origine reste sur la connexion.)
+        if (tall) Padding(padding: const EdgeInsets.only(bottom: 20), child: Center(child: SuArtImage(SuArt.a01, height: 170))),
         Text(d.auth.loginTitle, style: t.displayMedium),
         const SizedBox(height: 8),
         Text(d.auth.loginSubtitle, style: t.bodyLarge?.copyWith(color: SuColors.soft)),

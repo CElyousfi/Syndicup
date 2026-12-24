@@ -142,7 +142,7 @@ export default async function TransparencePage({ params, searchParams }: { param
 
             <section className="mt-10">
               <SectionHeader title={r.depenses} subtitle={t.factures_visibles ? r.facturesVisibles : undefined} className="mb-3" />
-              {t.depenses.length === 0 ? <EmptyState title={r.aucuneDepense} illustration="empty-appels" /> : (
+              {t.depenses.length === 0 ? <EmptyState size="section" title={r.aucuneDepense} illustration="empty-appels" /> : (
                 <LiveList as="ul" className="-mx-2 sm:-mx-3">
                   {t.depenses.map((d) => (
                     <li key={d.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[18px] px-2 py-3 transition-colors hover:bg-wash sm:flex-nowrap sm:px-3">

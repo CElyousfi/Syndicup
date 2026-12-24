@@ -221,7 +221,7 @@ export default async function AgDetailPage({
           />
 
           {resolutions.length === 0 ? (
-            <EmptyState
+            <EmptyState size="section"
               title={a.aucuneResolution}
               hint={a.aucuneResolutionAide}
               illustration="empty-ag"

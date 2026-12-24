@@ -15,6 +15,7 @@ import { Illustration } from "./illustration";
 import { SuArt } from "./su-art";
 import { IconCircle, CAlert, CShield } from "./color-icons";
 import { ReferenceChip, RefreshButton } from "./error-parts";
+import { SU_SCENE_SECTION } from "../../lib/su-loops";
 
 export function LoadError({
   error,
@@ -43,6 +44,7 @@ export function LoadError({
         <Illustration
           name="err-interdit"
           size={140}
+          sceneSize={SU_SCENE_SECTION}
           className="mb-5"
           fallback={
             <SuArt
@@ -100,6 +102,7 @@ export function LoadError({
       <Illustration
         name="offline"
         size={140}
+        sceneSize={SU_SCENE_SECTION}
         className="mb-5"
         fallback={
           <IconCircle tone="sand" size={64}>
