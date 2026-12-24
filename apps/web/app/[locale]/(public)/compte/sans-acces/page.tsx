@@ -2,6 +2,7 @@ import { getDict, isLocale, type Locale } from "../../../../../lib/i18n";
 import { seDeconnecter } from "../../../../../lib/actions/session-actions";
 import { Button, ButtonLink } from "../../../../../components/ui/button";
 import { IconCircle, CKey } from "../../../../../components/ui/color-icons";
+import { Illustration } from "../../../../../components/ui/illustration";
 
 /** Session valide mais aucun rôle : il manque une invitation acceptée. */
 export default async function SansAccesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -10,9 +11,16 @@ export default async function SansAccesPage({ params }: { params: Promise<{ loca
   const dict = getDict(locale);
   return (
     <div className="text-center">
-      <IconCircle tone="sand" size={72} className="mx-auto">
-        <CKey width={32} height={32} />
-      </IconCircle>
+      <Illustration
+        name="auth-invitation"
+        size={150}
+        className="mx-auto"
+        fallback={
+          <IconCircle tone="sand" size={72} className="mx-auto">
+            <CKey width={32} height={32} />
+          </IconCircle>
+        }
+      />
       <h1 className="mt-6 text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-ink">{dict.auth.inviteTitle}</h1>
       <p className="mt-3 text-[15px] leading-relaxed text-soft">{dict.auth.inviteSignInFirst}</p>
       <div className="mt-8 space-y-3">

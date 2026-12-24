@@ -60,3 +60,18 @@ supabase/.branches/
 SyndicUp Mobile.html
 alive-recordings/
 scripts/i18n/work/
+
+# Boucles vivantes posées au build (scripts/illustrations/fetch-loops.mjs) — à déposer dans le dépôt
+/apps/mobile/assets/videos/empty-*
+/apps/mobile/assets/videos/ok-*
+/apps/mobile/assets/videos/poster-*
+/apps/mobile/assets/videos/quick-*
+/apps/mobile/assets/videos/offline.*
+/apps/mobile/assets/videos/auth-*
+/apps/mobile/assets/videos/err-*
+/apps/mobile/assets/videos/photo-*
+/apps/mobile/assets/videos/welcome-hero-v2.*
+/apps/mobile/assets/videos/ob-*-v2.*
+/apps/mobile/.loops.json
+/apps/web/.loops.json
+/apps/web/public/videos/loops/

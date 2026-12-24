@@ -130,6 +130,8 @@ jobs:
           flutter-version: "3.29.2"
           channel: stable
           cache: true
+      - name: Boucles vivantes (scènes animées posées avant le build)
+        run: node ../../scripts/illustrations/fetch-loops.mjs mobile
       - run: flutter pub get
       - name: Analyse statique
         id: analyze

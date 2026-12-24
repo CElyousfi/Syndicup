@@ -9,6 +9,7 @@ import { Banner } from "../../../../../components/ui/banner";
 import { ButtonLink } from "../../../../../components/ui/button";
 import { Badge } from "../../../../../components/ui/badge";
 import { IconCircle, CHandshake, CKey } from "../../../../../components/ui/color-icons";
+import { Illustration } from "../../../../../components/ui/illustration";
 
 /**
  * Cible des QR codes et des codes saisis. L'invité voit immédiatement QUI l'invite
@@ -49,9 +50,17 @@ export default async function InvitationCodePage({
             : dict.auth.inviteExpired;
     return (
       <div className="text-center">
-        <IconCircle tone={apercu.statut === "ACCEPTEE" ? "sage" : "sand"} size={72} className="mx-auto">
-          <CKey width={32} height={32} />
-        </IconCircle>
+        {/* Déjà utilisée : la clé remise ; invalide ou expirée : la porte fermée. Repli : le pictogramme. */}
+        <Illustration
+          name={apercu.statut === "ACCEPTEE" ? "auth-invitation" : "auth-suspendu"}
+          size={150}
+          className="mx-auto"
+          fallback={
+            <IconCircle tone={apercu.statut === "ACCEPTEE" ? "sage" : "sand"} size={72} className="mx-auto">
+              <CKey width={32} height={32} />
+            </IconCircle>
+          }
+        />
         <h1 className="mt-6 text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-ink">{dict.auth.inviteTitle}</h1>
         <p className="mx-auto mt-3 w-fit rounded-full bg-tile px-4 py-1.5 font-mono text-lg font-bold tracking-[0.3em] text-ink" dir="ltr">{code}</p>
         <Banner variant={apercu.statut === "ACCEPTEE" ? "info" : "warn"} className="mt-6 text-start">
@@ -70,9 +79,16 @@ export default async function InvitationCodePage({
   const role = dict.roles[apercu.role_cible];
   const enTete = (
     <div className="text-center">
-      <IconCircle tone="sand" size={72} className="mx-auto">
-        <CHandshake width={34} height={34} />
-      </IconCircle>
+      <Illustration
+        name="auth-invitation"
+        size={150}
+        className="mx-auto"
+        fallback={
+          <IconCircle tone="sand" size={72} className="mx-auto">
+            <CHandshake width={34} height={34} />
+          </IconCircle>
+        }
+      />
       <h1 className="mt-6 text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[30px]">
         {fill(dict.auth.inviteRejoindre, { nom: apercu.copropriete_nom })}
       </h1>

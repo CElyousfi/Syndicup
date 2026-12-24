@@ -65,6 +65,26 @@ void main() {
     }
   }
 
+  for (final rtl in [false, true]) {
+    testWidgets('affiche vivante${rtl ? ' RTL' : ''} : scène carrée sur toute la hauteur, calée à l\'extrémité', (t) async {
+      SuIllustration.debugSetAssets({SuVideoArt.posterPath('poster-ag')});
+      await t.pumpWidget(MaterialApp(
+        home: Directionality(
+          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+          child: const Center(child: SizedBox(width: 340, height: 190, child: PosterArt('poster-ag'))),
+        ),
+      ));
+      final box = t.getRect(find.byType(PosterArt));
+      final art = t.getRect(find.byType(SuVideoArt));
+      expect(art.size, const Size(190, 190));
+      expect(art.top, closeTo(box.top, 1e-6));
+      // Côté opposé au texte : à droite en français, à gauche en arabe.
+      expect(rtl ? art.left : art.right, closeTo(rtl ? box.left : box.right, 1e-6));
+      // Aucun lecteur ni animation Lottie : l'ancienne affiche n'est plus montée dessous.
+      expect(find.byType(SuLottieArt), findsNothing);
+    });
+  }
+
   Widget app(Widget home, String lang) => ProviderScope(
         overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
         child: MaterialApp(locale: Locale(lang), supportedLocales: const [Locale('fr'), Locale('ar')], localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate], home: home),

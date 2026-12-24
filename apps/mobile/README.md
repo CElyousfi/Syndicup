@@ -36,6 +36,7 @@ seed + comptes (`npm run db:seed` puis `npm run seed:auth`).
 
 ```bash
 cd apps/mobile
+node ../../scripts/illustrations/fetch-loops.mjs mobile   # boucles vivantes → assets/videos (une fois ; voir docs/ALIVE_ILLUSTRATIONS.md)
 flutter pub get
 node tool/gen_i18n.mjs            # régénère lib/core/i18n/dict.dart depuis le web (si les textes changent)
 dart run build_runner build --delete-conflicting-outputs   # Drift (si lib/offline change)
@@ -52,6 +53,7 @@ e-mail `syndic.alamal@example.ma` / `SyndicUp2026!`.
 ## Builds
 
 ```bash
+node ../../scripts/illustrations/fetch-loops.mjs mobile   # AVANT tout build de release : sans lui, l'app sort sans ses boucles vivantes
 flutter analyze && flutter test
 flutter build apk --release --dart-define=API_BASE_URL=https://api.copropriete-maroc.ma/v1
 flutter build appbundle --release --dart-define=API_BASE_URL=https://api.copropriete-maroc.ma/v1

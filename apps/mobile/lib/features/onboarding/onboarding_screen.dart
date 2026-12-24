@@ -169,7 +169,7 @@ class _Slide extends StatelessWidget {
                   child: Transform.rotate(
                     angle: reduced ? 0 : delta * 0.06,
                     // Vidéo ; repli : l'illustration Lottie, puis la photo.
-                    child: SuVideoArt(art, size: size, radius: 32, active: active, fallback: SuIllustration(art, size: size, fallback: PhotoSphere(asset: photo, size: size * 0.87))),
+                    child: SuVideoArt(SuIllustration.painted(art), size: size, radius: 32, active: active, fallback: SuIllustration(art, size: size, fallback: PhotoSphere(asset: photo, size: size * 0.87))),
                   ),
                 ),
               );

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import { apiFetch } from "../../../lib/api/client";
 import { getDict, isLocale, type Locale } from "../../../lib/i18n";
+import { PHOTOS_DEFAUT } from "../../../lib/photos";
 import { choisirCopropriete, seDeconnecter } from "../../../lib/actions/session-actions";
 import type { Copropriete, Profil } from "../../../lib/api/types";
 import { Brand } from "../../../components/brand";
@@ -57,7 +58,7 @@ export default async function ChoisirCoproPage({
         <div className="w-full max-w-lg animate-in-up">
           <div className="relative mb-8 hidden h-44 overflow-hidden rounded-[28px] bg-tile sm:block">
             <Image
-              src="/images/residence-courtyard.jpg"
+              src={PHOTOS_DEFAUT.cour}
               alt=""
               fill
               sizes="512px"

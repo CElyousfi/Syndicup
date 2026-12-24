@@ -53,7 +53,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                   children: [
                     const Center(child: Brand(size: 44)),
                     const SizedBox(height: 40),
-                    const Icon(Icons.system_update_rounded, size: 56, color: SuColors.brand),
+                    const Center(child: SuIllustration('auth-update', size: 170, fallback: Icon(Icons.system_update_rounded, size: 56, color: SuColors.brand))),
                     const SizedBox(height: 16),
                     Text(md.updateRequiredTitle, textAlign: TextAlign.center, style: t.displayMedium),
                     const SizedBox(height: 10),

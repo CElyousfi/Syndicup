@@ -339,7 +339,14 @@ class _InvitationCodeScreenState extends ConsumerState<InvitationCodeScreen> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Center(child: IconCircle(Icons.vpn_key_rounded, tone: a.statut == 'ACCEPTEE' ? Tone.sage : Tone.sand, size: 80)),
+                  // Déjà utilisée : la clé remise ; invalide ou expirée : la porte fermée. Repli : le pictogramme.
+                  Center(
+                    child: SuIllustration(
+                      a.statut == 'ACCEPTEE' ? 'auth-invitation' : 'auth-suspendu',
+                      size: 150,
+                      fallback: IconCircle(Icons.vpn_key_rounded, tone: a.statut == 'ACCEPTEE' ? Tone.sage : Tone.sand, size: 80),
+                    ),
+                  ),
                   const SizedBox(height: 18),
                   Text(d.auth.inviteTitle, style: t.displayMedium, textAlign: TextAlign.center),
                   const SizedBox(height: 6),
@@ -357,7 +364,7 @@ class _InvitationCodeScreenState extends ConsumerState<InvitationCodeScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Center(child: IconCircle(Icons.handshake_rounded, tone: Tone.sand, size: 80)),
+                const Center(child: SuIllustration('auth-invitation', size: 150, fallback: IconCircle(Icons.handshake_rounded, tone: Tone.sand, size: 80))),
                 const SizedBox(height: 18),
                 Text(fill(d.auth.inviteRejoindre, {'nom': a.coproprieteNom}), style: t.displayMedium, textAlign: TextAlign.center),
                 const SizedBox(height: 10),
@@ -480,7 +487,13 @@ class CompteEtatScreen extends ConsumerWidget {
     return PublicScaffold(
       children: [
         const SizedBox(height: 24),
-        Center(child: IconCircle(icon, tone: tone, size: 88)),
+        Center(
+          child: SuIllustration(
+            switch (kind) { 'suspendu' => 'auth-suspendu', 'validation' => 'auth-validation', _ => 'auth-invitation' },
+            size: 160,
+            fallback: IconCircle(icon, tone: tone, size: 88),
+          ),
+        ),
         const SizedBox(height: 24),
         Text(title, style: t.displayMedium, textAlign: TextAlign.center),
         const SizedBox(height: 10),

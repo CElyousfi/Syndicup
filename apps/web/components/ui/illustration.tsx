@@ -3,6 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { useLottieArt } from "../../lib/feel/lottie-art";
 import { suArtDefaultVariant, suArtFor, suArtSrc } from "../../lib/su-art";
+import { suLoopHas, suLoopRadius } from "../../lib/su-loops";
+import { LoopArt } from "./loop-art";
 
 /**
  * Illustration de marque (public/illustrations/<nom>.png + <nom>.json, mêmes fichiers que le
@@ -15,6 +17,10 @@ import { suArtDefaultVariant, suArtFor, suArtSrc } from "../../lib/su-art";
  *    de jouer l'intro (700 ms au plus, sinon l'image de repos s'affiche).
  *  - Mouvement coupé (alive_v1, « Réduites », préférence système) : image de repos seule.
  *  - Fichier absent : le repli dessiné — jamais d'icône d'image cassée.
+ *
+ * Boucle vivante (déc. 2026, lib/su-loops.ts) : quand ce nom a sa scène peinte animée, elle
+ * prend la place de l'illustration (carré aux coins arrondis) ; si ses fichiers manquent, tout
+ * ce qui précède reste le repli.
  */
 export function Illustration({
   name,
@@ -31,10 +37,22 @@ export function Illustration({
   idle?: boolean;
 }) {
   const [png, setPng] = useState<"loading" | "ok" | "absent">("loading");
+  const [loopMissing, setLoopMissing] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
+  const loop = suLoopHas(name) && !loopMissing;
   // Planche du set de marque (lib/su-art.ts) livrée pour ce nom : image fixe, pas de Lottie.
   const art = suArtFor(name);
-  const phase = useLottieArt(box, art ? "" : name, { idle: idle && !name.startsWith("quick-") });
+  const phase = useLottieArt(box, art || loop ? "" : name, { idle: idle && !name.startsWith("quick-") });
+  if (loop) {
+    return (
+      <span
+        className={`relative inline-flex shrink-0 overflow-hidden ${className}`}
+        style={{ width: size, height: size, borderRadius: suLoopRadius(size) }}
+      >
+        <LoopArt name={name} onMissing={() => setLoopMissing(true)} />
+      </span>
+    );
+  }
   if (art) {
     const { src, srcSet } = suArtSrc(art, suArtDefaultVariant(art));
     return (

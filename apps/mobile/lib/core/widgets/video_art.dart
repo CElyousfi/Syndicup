@@ -12,14 +12,19 @@ import 'illustration.dart';
 ///    OFF, « Animations réduites » / préférence système, ou mode lite (appareil modeste,
 ///    économiseur de batterie).
 ///  - [active] : la vidéo ne joue que sur la page visible (onboarding) ; en pause sinon.
-///  - Fichiers absents ou erreur de lecture : [fallback] (l'illustration Lottie existante).
+///  - Écran recouvert par un autre (TickerMode coupé, comme pour les animations) : en pause aussi —
+///    une boucle ne décode jamais derrière la page que l'on regarde.
+///  - Fichiers absents ou erreur de lecture : [fallback] (l'illustration Lottie existante) ; avec
+///    [stillOnError], une erreur de lecture laisse la première image en place (boucles vivantes :
+///    la scène peinte reste, simplement immobile).
 class SuVideoArt extends StatefulWidget {
-  const SuVideoArt(this.name, {super.key, required this.size, required this.fallback, this.active = true, this.radius = 28});
+  const SuVideoArt(this.name, {super.key, required this.size, required this.fallback, this.active = true, this.radius = 28, this.stillOnError = false});
   final String name;
   final double size;
   final Widget fallback;
   final bool active;
   final double radius;
+  final bool stillOnError;
 
   static String videoPath(String name) => 'assets/videos/$name.mp4';
   static String posterPath(String name) => 'assets/videos/$name.jpg';
@@ -33,12 +38,18 @@ class _SuVideoArtState extends State<SuVideoArt> {
   bool _ready = false;
   bool _failed = false;
   bool? _ambient;
+  bool _onstage = true;
 
   bool get _hasFiles => SuIllustration.hasAsset(SuVideoArt.posterPath(widget.name));
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final onstage = TickerMode.of(context);
+    if (onstage != _onstage) {
+      _onstage = onstage;
+      _sync();
+    }
     final ambient = Feel.ambient(context) && SuIllustration.hasAsset(SuVideoArt.videoPath(widget.name));
     if (_ambient == ambient) return;
     _ambient = ambient;
@@ -71,7 +82,7 @@ class _SuVideoArtState extends State<SuVideoArt> {
   void _sync() {
     final c = _ctrl;
     if (c == null || !_ready) return;
-    widget.active ? c.play() : c.pause();
+    widget.active && _onstage ? c.play() : c.pause();
   }
 
   void _stop() {
@@ -88,7 +99,7 @@ class _SuVideoArtState extends State<SuVideoArt> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_hasFiles || _failed) return widget.fallback;
+    if (!_hasFiles || (_failed && !widget.stillOnError)) return widget.fallback;
     final c = _ctrl;
     return SizedBox.square(
       dimension: widget.size,
@@ -100,6 +111,31 @@ class _SuVideoArtState extends State<SuVideoArt> {
             // La première image de la vidéo est l'affiche : le passage de l'une à l'autre est invisible.
             FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: SizedBox(width: c.value.size.width, height: c.value.size.height, child: VideoPlayer(c))),
         ]),
+      ),
+    );
+  }
+}
+
+/// Boucle vivante en PETIT format (pictogrammes d'actions rapides, 48 px) : une image animée
+/// `assets/videos/<nom>.webp` plutôt qu'un lecteur vidéo par vignette — plusieurs sont à l'écran
+/// en même temps. Même règle que [SuVideoArt] : l'affiche fixe si l'ambiance est coupée.
+class SuLoopImage extends StatelessWidget {
+  const SuLoopImage(this.name, {super.key, required this.size, required this.fallback, this.radius = 12});
+  final String name;
+  final double size;
+  final Widget fallback;
+  final double radius;
+
+  static String animatedPath(String name) => 'assets/videos/$name.webp';
+
+  @override
+  Widget build(BuildContext context) {
+    final path = Feel.ambient(context) ? animatedPath(name) : SuVideoArt.posterPath(name);
+    return SizedBox.square(
+      dimension: size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.asset(path, fit: BoxFit.cover, excludeFromSemantics: true, gaplessPlayback: true, errorBuilder: (_, __, ___) => fallback),
       ),
     );
   }

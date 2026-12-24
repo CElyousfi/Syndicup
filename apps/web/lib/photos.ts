@@ -9,17 +9,33 @@
  *   espace:<id> → photo propre à un espace commun
  */
 import type { Copropriete } from "./api/types";
+import { SU_PAINTED } from "./su-loops";
 
 export const CLES_PHOTO = ["accueil", "entree", "cour", "salle", "piscine"] as const;
 export type ClePhoto = (typeof CLES_PHOTO)[number];
 
-export const PHOTOS_DEFAUT: Record<ClePhoto, string> = {
+/** Images par défaut d'origine (dans le dépôt). */
+const PHOTOS_ORIGINE: Record<ClePhoto, string> = {
   accueil: "/images/residence-hero.jpg",
   entree: "/images/residence-entrance.jpg",
   cour: "/images/residence-courtyard.jpg",
   salle: "/images/espace-salle.jpg",
   piscine: "/images/espace-piscine.jpg",
 };
+
+/**
+ * Images par défaut : leur version PEINTE (déc. 2026, même sujet, même cadrage, style des boucles
+ * vivantes) quand elle a été posée au build (lib/su-loops.ts, SU_PAINTED) ; sinon celles d'origine.
+ */
+export const PHOTOS_DEFAUT: Record<ClePhoto, string> = SU_PAINTED
+  ? {
+      accueil: "/videos/loops/photo-accueil.jpg",
+      entree: "/videos/loops/photo-entree.jpg",
+      cour: "/videos/loops/photo-cour.jpg",
+      salle: "/videos/loops/photo-salle.jpg",
+      piscine: "/videos/loops/photo-piscine.jpg",
+    }
+  : PHOTOS_ORIGINE;
 
 type CoproPhotos = Pick<Copropriete, "id" | "photosJson"> | null | undefined;
 

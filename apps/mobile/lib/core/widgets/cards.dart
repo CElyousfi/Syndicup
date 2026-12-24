@@ -7,6 +7,7 @@ import '../theme/tokens.dart';
 import 'alive.dart';
 import 'illustration.dart';
 import 'motion.dart';
+import 'video_art.dart';
 
 /// Tuile Wise : bloc greige PLAT (aucune bordure, aucune ombre), grand rayon 24. Posée sur la
 /// toile blanche, c'est la couleur — pas le relief — qui sépare les contenus.
@@ -267,7 +268,7 @@ class PosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final image = this.image ?? (art != null && SuIllustration.has(art!) ? PosterArt(art!) : null);
+    final image = this.image ?? (art != null && (SuIllustration.has(art!) || SuIllustration.hasLoop(art!)) ? PosterArt(art!) : null);
     return SuCard(
       onTap: onTap,
       color: color,
@@ -326,8 +327,49 @@ class PosterArt extends StatelessWidget {
   /// Fond uni de chaque affiche (prolonge l'image hors du visuel).
   static Color background(String name) => name == 'poster-annonce' || name == 'poster-onboarding' ? const Color(0xFF111111) : const Color(0xFF1E7551);
 
+  /// Affiche vivante (déc. 2026) : la scène peinte animée, carrée, à l'extrémité de la carte ;
+  /// un fondu étroit efface son bord dans la couleur de l'affiche du côté du texte — aucune arête
+  /// visible, et rien à miroiter en arabe (l'extrémité suit le sens de lecture).
+  Widget _loop(BuildContext context) {
+    final bg = PosterArt.background(name);
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: ColoredBox(
+        color: bg,
+        child: LayoutBuilder(builder: (context, box) {
+          final side = box.maxHeight.isFinite ? box.maxHeight : box.maxWidth * 0.55;
+          if (!side.isFinite || side <= 0) return const SizedBox.shrink();
+          return ClipRect(
+            // Hauteur donnée à la pile : elle ne dépend jamais d'une contrainte non bornée.
+            child: SizedBox(
+              height: side,
+              child: Stack(children: [
+                PositionedDirectional(end: 0, top: 0, width: side, height: side, child: SuVideoArt(name, size: side, radius: 0, stillOnError: true, fallback: const SizedBox.shrink())),
+                // La scène est déjà peinte sur la couleur de l'affiche : un fondu étroit, au bord
+                // de départ du carré, suffit à effacer la jointure sans voiler le sujet.
+                PositionedDirectional(
+                  end: side * 0.72,
+                  top: 0,
+                  width: side * 0.28 + 1,
+                  height: side,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(begin: AlignmentDirectional.centerStart, end: AlignmentDirectional.centerEnd, colors: [bg, bg.withValues(alpha: 0)], stops: const [0.08, 1]),
+                    ),
+                  ),
+                ),
+              ]),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (SuIllustration.hasLoop(name)) return _loop(context);
     if (!SuIllustration.has(name)) return const SizedBox.shrink();
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return SizedBox(

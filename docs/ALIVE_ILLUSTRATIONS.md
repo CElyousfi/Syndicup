@@ -86,3 +86,68 @@ illustrations **éditoriales** (style collage mid-century, grain d'impression) a
   coupé ; repli sur l'illustration Lottie si les fichiers manquent. Web : `<video>` sans JavaScript,
   masquée par CSS (`.su-ambient-video`, `app/motion.css`) dans les mêmes cas ; le middleware laisse
   passer `videos/`.
+
+## Boucles vivantes (déc. 2026) — tout ce que les deux apps montrent en image
+
+61 visuels des deux apps sont des **scènes peintes**, dans le style du site vitrine (gouache, mêmes
+personnages, Dari). Aucune fonctionnalité ne change : mêmes écrans, seule l'image est remplacée.
+
+| Famille | Noms | Où |
+|---|---|---|
+| États vides (21) | `empty-*` | listes vides ; + `empty-cabinet`, `-agenda`, `-invitations`, `-occupants`, `-resolutions` là où il n'y avait qu'un pictogramme |
+| Succès (7), hors ligne | `ok-*`, `offline` | écrans de confirmation, chargement en échec |
+| Accès (5) | `auth-login`, `-invitation`, `-suspendu`, `-validation`, `-update` | connexion mobile, invitation, compte suspendu / en validation / sans accès, mise à jour requise |
+| Erreurs (2) | `err-interdit`, `err-erreur` | section réservée (403), erreur inattendue |
+| Affiches (5) | `poster-*` | cartes-affiches du tableau de bord |
+| Pictogrammes (10) | `quick-*` | actions rapides (48 px) |
+| Accueil et onboarding (5) | `welcome-hero-v2`, `ob-<n>-<nom>-v2` | accueil mobile, panneau de connexion web, 4 pages d'onboarding |
+| Images par défaut de la résidence (5) | `photo-accueil`, `-entree`, `-cour`, `-salle`, `-piscine` | bandeaux de page, carte héro, espaces communs (tant que le syndic n'a pas mis ses photos) |
+
+Les images animées de Dari (mêmes fichiers que le site) restent telles quelles.
+
+- **Accueil et onboarding** : les vidéos d'origine (collage, gardées le 27/10) restent dans le dépôt
+  et servent de repli. Les scènes peintes prennent leur place **quand elles sont posées** :
+  mobile `SuIllustration.painted('welcome-hero')` → `welcome-hero-v2` si livré ; web `SU_PAINTED`
+  (`lib/su-loops.ts`, décidé au build par `next.config.mjs` selon la présence des fichiers).
+  Pour revenir aux vidéos d'origine : retirer ces noms de l'archive (ou ne pas lancer le script).
+- **Images par défaut de la résidence** : images FIXES peintes (l'app les anime déjà par dérive et
+  parallaxe) ; mobile `photoAffichee()` / `photoDefautAsset()` (`core/widgets/photos.dart`), web
+  `PHOTOS_DEFAUT` (`lib/photos.ts`). Les photos d'origine restent dans le dépôt, en repli.
+- **Fichiers** (mêmes noms que les illustrations) :
+  - scènes et affiches : `<nom>.mp4` (H.264, 624×624 ; accueil et onboarding 720×720 ; muette,
+    7,9 s) + `<nom>.jpg` (première image) ; web : `<nom>.webm` (VP9) en plus ;
+  - pictogrammes : `<nom>.webp` (image animée 144×144, boucle infinie) + `<nom>.jpg` ;
+  - images de la résidence : `photo-<clé>.jpg`.
+  - mobile `apps/mobile/assets/videos/` (117 fichiers, ≈ 16,6 Mo ajoutés à l'app) ; web
+    `apps/web/public/videos/loops/` (163 fichiers).
+- **Boucle sans couture** : chaque clip est joué à l'endroit puis à l'envers (aller-retour) : la
+  dernière image est la première, sans fondu ni saut. D'où la règle d'écriture des mouvements :
+  des gestes sur place (balancer, respirer, flotter), jamais un déplacement (un personnage qui
+  marche reculerait au retour).
+- **Ils ne sont pas dans le dépôt** : `scripts/illustrations/fetch-loops.mjs [mobile|web|all]` les
+  pose depuis une archive vérifiée par son empreinte SHA-256. Il tourne tout seul avant
+  `npm run dev|build` du web (`predev`/`prebuild`), dans la CI mobile et les builds iOS
+  (`.github/workflows`), et dans `apps/mobile/tool/ios_release.sh`.
+  **Build Android de release à la main : lancer le script avant `flutter build`** — sinon l'app se
+  construit sans erreur mais sort avec les illustrations d'avant.
+  À faire dès que possible : déposer ces fichiers dans le dépôt et retirer le script.
+- **Mobile** : `SuIllustration` rend la boucle dès que `assets/videos/<nom>.jpg` est dans le
+  manifeste (`SuIllustration.hasLoop`) — `SuVideoArt` (carré aux coins arrondis, rayon selon la
+  taille) pour les scènes, `SuLoopImage` (image animée, pas de lecteur vidéo par vignette) pour les
+  pictogrammes. `PosterArt` cale la scène carrée à l'extrémité de la carte (côté opposé au texte :
+  elle suit le sens de lecture, rien n'est miroité en arabe) et fond son bord dans la couleur de
+  l'affiche. Repli : l'illustration d'avant (fichier absent, erreur de lecture).
+- **Web** : `lib/su-loops.ts` (liste des noms) + `components/ui/loop-art.tsx` ; `Illustration` et
+  `PosterArt` rendent la boucle pour ces noms, et retombent sur l'illustration d'avant si l'affiche
+  `.jpg` ne charge pas.
+- **Mouvement** : mêmes règles que les vidéos d'accueil — image fixe seule si « Animations
+  réduites », préférence système, mode lite (appareil modeste, économiseur) ou `alive_v1` coupé.
+  Rien ne décode pour rien : sur le web la scène animée n'est montée que lorsqu'elle est à l'écran
+  et réellement affichée (une affiche rendue en bandeau mobile ET en fond bureau ne lit qu'une
+  vidéo) ; sur mobile la vidéo se met en pause quand son écran est recouvert par un autre
+  (`TickerMode`). Si la lecture échoue, la scène peinte reste, immobile.
+- **Fabrication** (Higgsfield, ≈ 2 crédits par scène) : deux scènes peintes côte à côte dans une
+  image 16:9, animées en UN clip de 4 s (caméra fixe, rien ne traverse la séparation), puis
+  recoupées en deux carrés et mises en aller-retour ; les 10 pictogrammes tiennent dans une demi-image.
+  Référence de style : la planche du site vitrine. Détail et identifiants : doc projet
+  `claude/app-animations-rive.md`.

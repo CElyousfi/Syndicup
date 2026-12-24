@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 
 import '../feel/feel.dart';
 import 'su_art.dart';
+import 'video_art.dart';
 
 /// Illustrations de marque VIVANTES (scripts/illustrations → docs/ALIVE_ILLUSTRATIONS.md).
 ///
@@ -18,6 +19,12 @@ import 'su_art.dart';
 /// Hors écran (route recouverte) : TickerMode met l'animation en pause, sans coût.
 /// Le manifeste des assets est lu UNE fois au démarrage (`SuIllustration.init`) : un fichier
 /// absent rend le repli — jamais un trou ni une tentative de chargement vaine.
+///
+/// BOUCLE VIVANTE (déc. 2026) : quand `assets/videos/<nom>.mp4` + `.jpg` existent pour ce nom,
+/// la scène peinte animée (carré aux coins arrondis, boucle sans couture) prend la place de
+/// l'illustration ; celle-ci reste le repli si les fichiers manquent (si seule la lecture échoue,
+/// la scène reste, immobile). Mêmes règles de mouvement que [SuVideoArt] : image fixe si
+/// l'ambiance est coupée.
 class SuIllustration extends StatelessWidget {
   const SuIllustration(this.name, {super.key, required this.fallback, this.size, this.fit = BoxFit.contain, this.idle = true});
   final String name;
@@ -66,11 +73,39 @@ class SuIllustration extends StatelessWidget {
   /// Un fichier précis du manifeste (illustrations, vidéos).
   static bool hasAsset(String path) => _assets.contains(path);
 
+  /// Une boucle vivante a été livrée pour ce nom (son affiche suffit à le savoir).
+  static bool hasLoop(String name) => name.isNotEmpty && _assets.contains(SuVideoArt.posterPath(name));
+
+  /// Version peinte (déc. 2026) d'une vidéo historique (`welcome-hero`, `ob-*`) : `<nom>-v2`
+  /// quand elle est livrée, sinon le nom d'origine — l'ancienne vidéo reste alors à l'écran.
+  static String painted(String name) => hasLoop('$name-v2') ? '$name-v2' : name;
+
+  /// Rayon des coins d'une boucle selon sa taille : 28 en grand, plus serré en petit.
+  static double loopRadius(double size) => (size * 0.14).clamp(10.0, 28.0);
+
   @visibleForTesting
   static void debugSetAssets(Set<String> assets) => _assets = assets;
 
   @override
   Widget build(BuildContext context) {
+    if (hasLoop(name)) {
+      final still = _still();
+      final s = size;
+      // Petit format livré en image animée : pas de lecteur vidéo par vignette.
+      if (s != null && _assets.contains(SuLoopImage.animatedPath(name))) return SuLoopImage(name, size: s, radius: loopRadius(s), fallback: still);
+      if (s != null) return SuVideoArt(name, size: s, radius: loopRadius(s), fallback: still, stillOnError: true);
+      // Sans taille imposée : le plus grand carré que la place permet, centré (un cadre aux
+      // dimensions imposées ne l'étire donc jamais en rectangle).
+      return LayoutBuilder(builder: (context, box) {
+        final side = box.biggest.shortestSide;
+        return side.isFinite && side > 0 ? Center(child: SuVideoArt(name, size: side, radius: loopRadius(side), fallback: still, stillOnError: true)) : still;
+      });
+    }
+    return _still();
+  }
+
+  /// L'illustration fixe ou Lottie (avant les boucles vivantes ; leur repli aujourd'hui).
+  Widget _still() {
     final art = setArt(name);
     if (art != null) return SuArtImage(art, cutout: art.defaultCutout, width: size, height: size, fit: fit, fallback: fallback);
     if (!has(name)) return fallback;

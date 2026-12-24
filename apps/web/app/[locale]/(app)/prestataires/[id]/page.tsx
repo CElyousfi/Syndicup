@@ -194,7 +194,7 @@ export default async function PrestataireDetailPage({
 
       {ongletActif === "evaluations" ? (
         x.evaluations.length === 0 ? (
-          <EmptyState title={d.aucuneEvaluation} />
+          <EmptyState title={d.aucuneEvaluation} illustration="empty-taches" />
         ) : (
           <div className="divide-y divide-wash-strong">
             {x.evaluations.map((e) => (

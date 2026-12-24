@@ -309,6 +309,7 @@ export default async function LotDetailPage({
           {occupantsActifs.length === 0 ? (
             <EmptyState
               title={dict.lots.aucunOccupant}
+              illustration="empty-occupants"
               action={gestion ? <AjouterOccupantModal dict={dict} locale={ctx.locale} lotId={id} membres={membres} /> : undefined}
               icon={
                 <IconCircle tone="tosca" size={64}>
@@ -464,6 +465,7 @@ export default async function LotDetailPage({
         anciens.length === 0 ? (
           <EmptyState
             title={dict.lots.historiqueVide}
+            illustration="empty-documents"
             icon={
               <IconCircle tone="lilac" size={64}>
                 <CUsers width={30} height={30} />

@@ -215,7 +215,7 @@ class AgDetailScreen extends ConsumerWidget {
               ],
               SectionHeader(d.ag.resolutions, subtitle: '${resolutions.length} ${d.ag.resolutions.toLowerCase()}', actionLabel: ctx.isGestion && a.statut == 'PLANIFIEE' ? d.ag.ajouterResolution : null, onAction: () => _ajouterResolution(context, ref, a)),
               if (resolutions.isEmpty)
-                EmptyState(title: d.ag.aucuneResolution, hint: ctx.isGestion ? d.ag.aucuneResolutionAide : null, icon: Icons.list_alt_rounded, actionLabel: ctx.isGestion && a.statut == 'PLANIFIEE' ? d.ag.ajouterResolution : null, onAction: () => _ajouterResolution(context, ref, a))
+                EmptyState(title: d.ag.aucuneResolution, hint: ctx.isGestion ? d.ag.aucuneResolutionAide : null, icon: Icons.list_alt_rounded, illustration: 'empty-resolutions', actionLabel: ctx.isGestion && a.statut == 'PLANIFIEE' ? d.ag.ajouterResolution : null, onAction: () => _ajouterResolution(context, ref, a))
               else
                 CardList([
                   for (final r in resolutions) ...[

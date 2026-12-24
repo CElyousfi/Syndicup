@@ -35,7 +35,7 @@ class _CabinetScreenState extends ConsumerState<CabinetScreen> with SingleTicker
     final racine = !context.canPop();
     final bar = TabBar(controller: _tabs, tabs: [Tab(text: t.onglets.portefeuille), Tab(text: t.onglets.alertes), Tab(text: t.onglets.agenda)]);
     final vues = AsyncView(cabinets, onRetry: () => ref.invalidate(cabinetsProvider), data: (liste) {
-        if (liste.isEmpty) return Padding(padding: const EdgeInsets.all(16), child: EmptyState(title: t.aucunCabinet, hint: t.aucunCabinetAide, icon: Icons.business_center_rounded));
+        if (liste.isEmpty) return Padding(padding: const EdgeInsets.all(16), child: EmptyState(title: t.aucunCabinet, hint: t.aucunCabinetAide, icon: Icons.business_center_rounded, illustration: 'empty-cabinet'));
         final cabinet = liste.where((c) => c.id == (_cabinetId ?? widget.cabinetId)).firstOrNull ?? liste.first;
         return Column(children: [
           if (liste.length > 1)
